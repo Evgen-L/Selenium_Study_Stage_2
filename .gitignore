@@ -1,0 +1,40 @@
+# Rider project files
+.idea/
+*.sln.iml
+
+# Build results
+bin/
+obj/
+out/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userprefs
+*.tmp
+
+# Logs
+*.log
+
+# Backup & cache
+*.bak
+*.cache
+*.swp
+
+# NuGet packages
+*.nupkg
+packages/
+.nuget/
+
+# Rider caches
+.idea/.idea.*
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/dictionaries
+.idea/libraries
+.idea/modules.xml
+
+# OS-specific
+.DS_Store
+Thumbs.db
