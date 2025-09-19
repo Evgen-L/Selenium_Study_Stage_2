@@ -10,7 +10,7 @@ public class HomeForm : Form
     
     public HomeForm() : base(
         locator: By.XPath("//*[@class='start__button']"),
-        name: "Home"
+        name: "Home Form"
     ) { }
 
     public void ClickHereToPlay()

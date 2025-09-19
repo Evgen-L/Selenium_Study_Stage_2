@@ -25,7 +25,7 @@ public class InterestForm : Form
 
     public InterestForm() : base(
         locator: By.XPath("//*[@class='avatar-and-interests__interests-list']"),
-        name: "Avatar and Interests Page"
+        name: "Interests Form"
     ) { }
 
     public void UploadAvatar(string filePath)

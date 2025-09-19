@@ -11,7 +11,7 @@ public class NavigationButtonsForm : Form
     
     public NavigationButtonsForm() : base(
         locator: By.XPath(NextLinkLocator),
-        name: "Navigation Buttons"
+        name: "Navigation Buttons Form"
     ) { }
 
     public void ClickNext()
