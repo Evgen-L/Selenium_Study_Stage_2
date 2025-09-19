@@ -15,7 +15,6 @@ public class LoginForm : Form
     private readonly IButton _dropdownOpener = ElementFactory.GetButton(By.XPath("//*[@class='dropdown__opener']"), "Dropdown Opener");
     private readonly ICheckBox _acceptTermsConditionsCheckBox = ElementFactory.GetCheckBox(By.XPath("//*[@class='checkbox__box']"), "Accept Terms Conditions");
     
-    private const string DomainListStateLocator = "//*[contains(@class, 'dropdown__header')]/ancestor::*[contains(@class, 'dropdown')]";
     private const string DomainOptionLocator = "//*[contains(@class, 'dropdown__list-item') and text() != 'other']";
     
     private NavigationButtonsForm _navigationForm = new();
@@ -52,19 +51,12 @@ public class LoginForm : Form
 
     private void SelectRandomTopLevelDomain()
     {
-        if (!IsDomainListExpanded())
-            _dropdownOpener.Click();
+        _dropdownOpener.Click();
         
         var options = ElementFactory.FindElements<ILabel>(By.XPath(DomainOptionLocator));
         var randomIndex = RandomUtility.Next(0, options.Count);
         var randomOption = options[randomIndex];
         randomOption.Click();
-    }
-    
-    private bool IsDomainListExpanded()
-    {
-        var stateElement = ElementFactory.GetLabel(By.XPath(DomainListStateLocator), "");
-        return stateElement.GetAttribute("class").Contains("open");
     }
 
     private void AcceptTermsConditions()
