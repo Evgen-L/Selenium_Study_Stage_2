@@ -21,6 +21,7 @@ public class CookiesAcceptTest : BaseUserinyerfaceTest
         
         Logger.Instance.Info("Step 2: Accepting cookies");
         Assert.That(cookiesForm.State.WaitForDisplayed(), Is.True, "Cookies form did not appeared");
+        
         cookiesForm.AcceptCookies();
         Assert.That(cookiesForm.State.WaitForNotDisplayed(), Is.True, "Cookies form did not disappeared");
     }

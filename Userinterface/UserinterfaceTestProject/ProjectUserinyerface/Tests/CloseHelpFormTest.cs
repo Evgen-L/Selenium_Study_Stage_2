@@ -21,6 +21,7 @@ public class CloseHelpFormTest : BaseUserinyerfaceTest
         
         Logger.Instance.Info("Step 2: Closing help form");
         Assert.That(helpForm.State.WaitForDisplayed(), Is.True, "Help form did not appeared");
+        
         helpForm.Close();
         Assert.That(helpForm.State.WaitForNotDisplayed(), Is.True, "Help form did not disappeared");
     }
