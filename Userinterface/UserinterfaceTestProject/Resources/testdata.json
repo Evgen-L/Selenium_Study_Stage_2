@@ -3,6 +3,7 @@
     "expectedTimerValue": "00:00:00"
   },
   "LoginFormSettings": {
+    "minPasswordLength": 10,
     "passwordLength": 10,
     "emailLength": 3
   }
