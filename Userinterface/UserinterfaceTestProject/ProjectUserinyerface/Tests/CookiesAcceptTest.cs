@@ -10,8 +10,8 @@ public class CookiesAcceptTest : BaseUserinyerfaceTest
     public void Should_Be_Able_To_Accept_Cookies()
     {
         var homeForm = new HomeForm();
-        var cookiesForm = new CookiesForm();
         var loginForm = new LoginForm();
+        var cookiesForm = new CookiesForm();
 
         Assert.That(homeForm.State.IsDisplayed, Is.True, "Home form did not load");
         
