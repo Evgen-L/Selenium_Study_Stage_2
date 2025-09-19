@@ -8,20 +8,10 @@ namespace Userinterface.ProjectUserinyerface.Pages;
 
 public class InterestForm : Form
 {
-    private readonly IButton _uploadButton = ElementFactory.GetButton(
-        By.XPath("//a[@class='avatar-and-interests__upload-button']"), "Upload");
-
-    private ICheckBox _unselectAll => ElementFactory.GetCheckBox(
-        By.XPath("//*[@for='interest_unselectall']"),
-        "Unselect All");
-
-    private IList<ICheckBox> _interests => ElementFactory.FindElements<ICheckBox>(
-        By.XPath("//*[contains(@for,'interest_')]"),
-        "Interests");
-    
-    private IButton _nextButton => ElementFactory.GetButton(
-        By.XPath("//*[@class='button button--stroked button--white button--fluid']"),
-        "Next");
+    private readonly IButton _uploadButton = ElementFactory.GetButton(By.XPath("//a[@class='avatar-and-interests__upload-button']"), "Upload");
+    private ICheckBox _unselectAll => ElementFactory.GetCheckBox(By.XPath("//*[@for='interest_unselectall']"), "Unselect All");
+    private IList<ICheckBox> _interests => ElementFactory.FindElements<ICheckBox>(By.XPath("//*[contains(@for,'interest_')]"), "Interests");
+    private IButton _nextButton => ElementFactory.GetButton(By.XPath("//*[@class='button button--stroked button--white button--fluid']"), "Next");
 
     public InterestForm() : base(
         locator: By.XPath("//*[@class='avatar-and-interests__interests-list']"),

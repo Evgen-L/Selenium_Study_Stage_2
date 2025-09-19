@@ -52,7 +52,7 @@ public class LoginForm : Form
         _dropdownOpener.Click();
         
         var options = ElementFactory.FindElements<ILabel>(By.XPath(DomainOptionLocator));
-        var randomIndex = RandomUtility.Next(0, options.Count);
+        var randomIndex = RandomUtility.Next(options.Count);
         var randomOption = options[randomIndex];
         randomOption.Click();
     }
