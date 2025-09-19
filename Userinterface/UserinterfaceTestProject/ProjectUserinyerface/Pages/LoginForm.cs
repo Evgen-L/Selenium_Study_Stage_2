@@ -24,18 +24,18 @@ public class LoginForm : Form
         name: "Login Form"
     ) { }
 
-    public void EnterRandomUserData(int emailLength, int passwordLength, int minPasswordLength)
+    public void EnterRandomUserData(int emailLength, int domainLength, int passwordLength, int minPasswordLength)
     {
        var emailText = GetRandomEmailText(emailLength);
-       EnterEmail(emailText);
+       EnterEmail(emailText, domainLength);
        EnterPassword(emailText, passwordLength, minPasswordLength);
        AcceptTermsConditions();
     }
 
-    private void EnterEmail(string email)
+    private void EnterEmail(string email, int domainLength)
     {
         _emailField.ClearAndType(email);
-        _domainNameField.ClearAndType(EnumExtensions.GetRandomValue<Domain>().GetDescription());
+        _domainNameField.ClearAndType(RandomUtility.GenerateText(domainLength));
         SelectRandomTopLevelDomain();
     }
     

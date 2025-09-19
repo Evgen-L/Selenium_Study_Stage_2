@@ -20,7 +20,7 @@ public class CardsTest : BaseUserinyerfaceTest
         Assert.That(loginForm.State.IsDisplayed, Is.True, "Login form did not load");
         
         Logger.Instance.Info("Step 2: Fill Login Form with random user data");
-        loginForm.EnterRandomUserData(testData.LoginFormSettings.EmailLength, testData.LoginFormSettings.PasswordLength, testData.LoginFormSettings.MinPasswordLength);
+        loginForm.EnterRandomUserData(testData.LoginFormSettings.EmailLength, testData.LoginFormSettings.DomainLength, testData.LoginFormSettings.PasswordLength, testData.LoginFormSettings.MinPasswordLength);
         loginForm.ClickNext();
     }
 }

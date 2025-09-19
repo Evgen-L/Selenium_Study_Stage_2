@@ -5,6 +5,7 @@
   "LoginFormSettings": {
     "minPasswordLength": 10,
     "passwordLength": 10,
-    "emailLength": 3
+    "emailLength": 3,
+    "domainLength": 5
   }
 }
