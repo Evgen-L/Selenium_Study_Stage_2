@@ -1,6 +1,6 @@
 {
   "SessionSettings": {
     "HomeUrl": "https://userinyerface.com/",
-    "closeDriverAfterWork": false
+    "closeDriverAfterWork": true
   }
 }
