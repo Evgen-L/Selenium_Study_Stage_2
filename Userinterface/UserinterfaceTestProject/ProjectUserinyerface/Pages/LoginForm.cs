@@ -1,9 +1,7 @@
 using Aquality.Selenium.Elements.Interfaces;
 using Aquality.Selenium.Forms;
 using OpenQA.Selenium;
-using Userinterface.Core.Extensions;
 using Userinterface.Core.Utils;
-using Userinterface.ProjectUserinyerface.Models;
 
 namespace Userinterface.ProjectUserinyerface.Pages;
 
