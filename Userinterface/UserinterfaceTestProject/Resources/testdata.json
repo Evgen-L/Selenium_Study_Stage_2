@@ -7,5 +7,9 @@
     "passwordLength": 10,
     "emailLength": 3,
     "domainLength": 5
+  },
+  "InterestFormSettings": {
+    "interestCount": 3,
+    "imagePath": "Images\\stambul.png"
   }
 }
