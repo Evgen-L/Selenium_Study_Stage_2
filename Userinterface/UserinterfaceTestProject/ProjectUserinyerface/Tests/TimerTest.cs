@@ -14,9 +14,9 @@ public class TimerTest : BaseUserinyerfaceTest
         var timerForm = new TimerForm();
         var testData = TestDataManager.GetTestData();
 
+        Logger.Instance.Info("Step 1: Open Home Page");
         Assert.That(homeForm.State.WaitForDisplayed(), Is.True, "Home form did not load");
         
-        Logger.Instance.Info("Step 1: Clicking NEXT");
         homeForm.ClickHereToPlay();
         Assert.That(loginForm.State.WaitForDisplayed(), Is.True, "Login form did not load");
         
