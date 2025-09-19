@@ -25,11 +25,11 @@ public class LoginForm : Form
         name: "Login Form"
     ) { }
 
-    public void EnterRandomUserData()
+    public void EnterRandomUserData(int emailLength, int passwordLength, int minPasswordLength)
     {
-       var emailText = GetRandomEmailText(3);//Потом сделать чтобы из конфига цеплялось
+       var emailText = GetRandomEmailText(emailLength);
        EnterEmail(emailText);
-       EnterPassword(emailText);
+       EnterPassword(emailText, passwordLength, minPasswordLength);
        AcceptTermsConditions();
     }
 
@@ -40,9 +40,9 @@ public class LoginForm : Form
         SelectRandomTopLevelDomain();
     }
     
-    private void EnterPassword(string email)
+    private void EnterPassword(string email, int passwordLength, int minPasswordLength)
     {
-        _passwordField.ClearAndType(RandomUtility.GetRandomPassword(email, 10));//Потом сделать чтобы из конфига цеплялось
+        _passwordField.ClearAndType(RandomUtility.GetRandomPassword(email, passwordLength, minPasswordLength));
     }
 
     private string GetRandomEmailText(int length)

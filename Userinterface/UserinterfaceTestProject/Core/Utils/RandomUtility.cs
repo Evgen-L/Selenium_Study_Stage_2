@@ -37,13 +37,13 @@ public class RandomUtility
         return Next(0, length);
     }
     
-    public static string GetRandomPassword(string email, int length)
+    public static string GetRandomPassword(string email, int length, int requiredMinLength)
     {
         Logger.Instance.Debug($"[GENERATE PASSWORD] email: {email} length: {length}");
-        if (length < 10) //Здесь нужно будет поменять и получать значение из конфига по идее
+        if (length < requiredMinLength)
         {
-            Logger.Instance.Info($"[GENERATE PASSWORD] Warning: password length must be at least 10. Current length: {length}. Will generate password with minimum length 10.");
-            length = 10;//Здесь соответсвенно тоже
+            Logger.Instance.Info($"[GENERATE PASSWORD] Warning: password length must be at least {requiredMinLength}. Current length: {length}. Will generate password with minimum length {requiredMinLength}.");
+            length = requiredMinLength;
         }
 
         return GeneratePassword(email, length);

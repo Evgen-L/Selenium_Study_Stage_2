@@ -12,6 +12,7 @@ public class TimerTest : BaseUserinyerfaceTest
         var homeForm = new HomeForm();
         var loginForm = new LoginForm();
         var timerForm = new TimerForm();
+        var testData = TestDataManager.GetTestData();
 
         Assert.That(homeForm.State.IsDisplayed, Is.True, "Home form did not load");
         
@@ -22,7 +23,7 @@ public class TimerTest : BaseUserinyerfaceTest
         Logger.Instance.Info("Step 2: Check Timer value");
         Assert.That(timerForm.State.IsDisplayed, Is.True, "Timer form did not load");
         
-        var expectedTime = TimeSpan.Parse("00:00:00");//подцепить из конфига
+        var expectedTime = TimeSpan.Parse(testData.TimerSettings.ExpectedTimerValue);
         var realTime = TimeSpan.Parse(timerForm.GetTextTimer());
         Assert.That(realTime, Is.EqualTo(expectedTime), $"Timer value doesn't equal to expected {expectedTime.ToString()} time");
     }
