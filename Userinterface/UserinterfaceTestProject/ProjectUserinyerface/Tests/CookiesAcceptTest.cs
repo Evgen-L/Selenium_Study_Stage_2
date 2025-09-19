@@ -13,11 +13,11 @@ public class CookiesAcceptTest : BaseUserinyerfaceTest
         var loginForm = new LoginForm();
         var cookiesForm = new CookiesForm();
 
-        Assert.That(homeForm.State.IsDisplayed, Is.True, "Home form did not load");
+        Assert.That(homeForm.State.WaitForDisplayed(), Is.True, "Home form did not load");
         
         Logger.Instance.Info("Step 1: Clicking NEXT");
         homeForm.ClickHereToPlay();
-        Assert.That(loginForm.State.IsDisplayed, Is.True, "Login form did not load");
+        Assert.That(loginForm.State.WaitForDisplayed(), Is.True, "Login form did not load");
         
         Logger.Instance.Info("Step 2: Accepting cookies");
         Assert.That(cookiesForm.State.WaitForDisplayed(), Is.True, "Cookies form did not appeared");

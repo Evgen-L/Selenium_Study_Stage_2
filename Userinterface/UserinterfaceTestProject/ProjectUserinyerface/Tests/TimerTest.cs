@@ -14,14 +14,14 @@ public class TimerTest : BaseUserinyerfaceTest
         var timerForm = new TimerForm();
         var testData = TestDataManager.GetTestData();
 
-        Assert.That(homeForm.State.IsDisplayed, Is.True, "Home form did not load");
+        Assert.That(homeForm.State.WaitForDisplayed(), Is.True, "Home form did not load");
         
         Logger.Instance.Info("Step 1: Clicking NEXT");
         homeForm.ClickHereToPlay();
-        Assert.That(loginForm.State.IsDisplayed, Is.True, "Login form did not load");
+        Assert.That(loginForm.State.WaitForDisplayed(), Is.True, "Login form did not load");
         
         Logger.Instance.Info("Step 2: Check Timer value");
-        Assert.That(timerForm.State.IsDisplayed, Is.True, "Timer form did not load");
+        Assert.That(timerForm.State.WaitForDisplayed(), Is.True, "Timer form did not load");
         
         var expectedTime = TimeSpan.Parse(testData.TimerSettings.ExpectedTimerValue);
         var realTime = TimeSpan.Parse(timerForm.GetTextTimer());
