@@ -4,18 +4,17 @@ namespace Userinterface.Core.Tests;
 
 public class BaseUserinyerfaceTest
 {
-    //Реализовать утилит-классы для получения ссылки вместо поля 
-    private string url = "https://userinyerface.com/";
     [SetUp]
     public void SetUp()
     {
         AqualityServices.Browser.Maximize();
-        AqualityServices.Browser.GoTo(url);
+        AqualityServices.Browser.GoTo(ConfigManager.Instance.GetConfig().SessionSettings.HomeUrl);
     }
 
     [TearDown]
     public void TearDown()
     {
-        AqualityServices.Browser.Quit();
+        if (ConfigManager.Instance.GetConfig().SessionSettings.CloseDriverAfterWork)
+            AqualityServices.Browser.Quit();
     }
 }
