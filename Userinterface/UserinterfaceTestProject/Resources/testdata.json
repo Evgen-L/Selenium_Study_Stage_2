@@ -1,0 +1,9 @@
+{
+  "TimerSettings": {
+    "expectedTimerValue": "00:00:00"
+  },
+  "LoginFormSettings": {
+    "passwordLength": 10,
+    "emailLength": 3
+  }
+}
