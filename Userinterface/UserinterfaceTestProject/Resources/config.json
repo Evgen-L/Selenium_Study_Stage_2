@@ -1,0 +1,10 @@
+{
+  "HomeUrl": "https://userinyerface.com/",
+  "LoginFormSettings": {
+    "passwordLength": 10,
+    "emailLength": 3
+  },
+  "SessionSettings": {
+    "closeDriverAfterWork": false
+  }
+}
