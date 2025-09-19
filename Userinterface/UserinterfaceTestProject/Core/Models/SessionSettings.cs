@@ -6,4 +6,5 @@ public class SessionSettings
     public bool CloseDriverAfterWork { get; set; } 
     public int WaitHelpFormHideSecondsTime { get; set; } 
     public int CheckHelpFormPositionsMilliSecondsDelay { get; set; } 
+    public int WaitOpenFileDialogMilliSecondsTime { get; set; } 
 }
