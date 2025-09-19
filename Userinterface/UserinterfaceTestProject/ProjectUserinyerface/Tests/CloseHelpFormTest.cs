@@ -23,6 +23,6 @@ public class CloseHelpFormTest : BaseUserinyerfaceTest
         Assert.That(helpForm.State.WaitForDisplayed(), Is.True, "Help form did not appeared");
         
         helpForm.Close();
-        Assert.That(helpForm.State.WaitForNotDisplayed(), Is.True, "Help form did not disappeared");
+        Assert.That(helpForm.WaitForClosed(), Is.True, "Help form did not disappeared");
     }
 }

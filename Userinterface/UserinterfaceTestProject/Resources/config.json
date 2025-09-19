@@ -1,6 +1,8 @@
 {
   "SessionSettings": {
     "HomeUrl": "https://userinyerface.com/",
-    "closeDriverAfterWork": true
+    "closeDriverAfterWork": true,
+    "waitHelpFormHideSecondsTime": 20,
+    "checkHelpFormPositionsMilliSecondsDelay" : 500
   }
 }
