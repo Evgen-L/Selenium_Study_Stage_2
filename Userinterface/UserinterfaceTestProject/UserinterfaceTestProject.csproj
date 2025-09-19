@@ -23,11 +23,4 @@
         <Using Include="NUnit.Framework"/>
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="ProjectUserinyerface\Models\" />
-      <Folder Include="ProjectUserinyerface\Pages\" />
-      <Folder Include="ProjectUserinyerface\Tests\" />
-      <Folder Include="Resources\" />
-    </ItemGroup>
-
 </Project>
