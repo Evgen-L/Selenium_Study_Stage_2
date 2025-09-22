@@ -24,7 +24,14 @@ public class CardsTest : BaseUserinyerfaceTest
         Assert.That(loginForm.State.WaitForDisplayed(), Is.True, "Login form did not load");
         
         Logger.Instance.Info("Step 3: Fill Login Form with random user data and click Next");
-        loginForm.EnterRandomUserData(testData.LoginFormSettings.EmailLength, testData.LoginFormSettings.DomainLength, testData.LoginFormSettings.PasswordLength, testData.LoginFormSettings.MinPasswordLength);
+        var email = RandomUtility.GenerateText(testData.LoginFormSettings.EmailLength);
+        var domain = RandomUtility.GenerateText(testData.LoginFormSettings.DomainLength);
+        var password = RandomUtility.GetRandomPassword(email, testData.LoginFormSettings.PasswordLength, testData.LoginFormSettings.MinPasswordLength);
+        
+        loginForm.EnterUserData(email, domain, password);
+        loginForm.SelectRandomTopLevelDomain();
+        loginForm.AcceptTermsConditions();
+        
         loginForm.ClickNext();
         Assert.That(interestForm.State.WaitForDisplayed(), Is.True, "Interest form did not load");
         

@@ -22,32 +22,14 @@ public class LoginForm : Form
         name: "Login Form"
     ) { }
 
-    public void EnterRandomUserData(int emailLength, int domainLength, int passwordLength, int minPasswordLength)
+    public void EnterUserData(string email, string domain, string password)
     {
-       var emailText = GetRandomEmailText(emailLength);
-       EnterEmail(emailText, domainLength);
-       EnterPassword(emailText, passwordLength, minPasswordLength);
-       AcceptTermsConditions();
+       emailField.ClearAndType(email);
+       domainNameField.ClearAndType(domain);
+       passwordField.ClearAndType(password);
     }
 
-    private void EnterEmail(string email, int domainLength)
-    {
-        emailField.ClearAndType(email);
-        domainNameField.ClearAndType(RandomUtility.GenerateText(domainLength));
-        SelectRandomTopLevelDomain();
-    }
-    
-    private void EnterPassword(string email, int passwordLength, int minPasswordLength)
-    {
-        passwordField.ClearAndType(RandomUtility.GetRandomPassword(email, passwordLength, minPasswordLength));
-    }
-
-    private string GetRandomEmailText(int length)
-    {
-        return RandomUtility.GenerateText(length);
-    }
-
-    private void SelectRandomTopLevelDomain()
+    public void SelectRandomTopLevelDomain()
     {
         dropdownOpener.Click();
         
@@ -57,7 +39,7 @@ public class LoginForm : Form
         randomOption.Click();
     }
 
-    private void AcceptTermsConditions()
+    public void AcceptTermsConditions()
     {
         acceptTermsConditionsCheckBox.Click();
     }
