@@ -14,7 +14,6 @@ public class BaseUserinyerfaceTest
     [TearDown]
     public void TearDown()
     {
-        if (ConfigManager.Instance.GetConfig().SessionSettings.CloseDriverAfterWork)
-            AqualityServices.Browser.Quit();
+        AqualityServices.Browser.Quit();
     }
 }
