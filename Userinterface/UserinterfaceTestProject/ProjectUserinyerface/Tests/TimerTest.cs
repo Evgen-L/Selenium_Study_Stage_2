@@ -23,8 +23,8 @@ public class TimerTest : BaseUserinyerfaceTest
         Logger.Instance.Info("Step 2: Check Timer value");
         Assert.That(timerForm.State.WaitForDisplayed(), Is.True, "Timer form did not load");
         
-        var expectedTime = TimeSpan.Parse(testData.TimerSettings.ExpectedTimerValue);
-        var realTime = TimeSpan.Parse(timerForm.GetTextTimer());
-        Assert.That(realTime, Is.EqualTo(expectedTime), $"Timer value doesn't equal to expected {expectedTime.ToString()} time");
+        var expectedTime = testData.TimerSettings.ExpectedTimerValue;
+        var realTime = timerForm.GetTextTimer();
+        Assert.That(realTime, Is.EqualTo(expectedTime), $"Timer value doesn't equal to expected {expectedTime} time");
     }
 }
