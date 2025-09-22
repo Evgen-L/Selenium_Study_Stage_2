@@ -6,7 +6,7 @@ namespace Userinterface.Core.Utils;
 
 public class RandomUtility
 {
-    private static readonly Random _random = new();
+    private static readonly Random random = new();
     private const string LatinLowercase = "abcdefghijklmnopqrstuvwxyz";
     private const string LatinCapitals = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     private const string Numbers = "0123456789";
@@ -17,7 +17,7 @@ public class RandomUtility
     public static string GenerateText(int length)
     {
         var result = new string(Enumerable.Range(0, length)
-            .Select(_ => AllChars[_random.Next(AllChars.Length)]).ToArray());
+            .Select(_ => AllChars[random.Next(AllChars.Length)]).ToArray());
 
         Logger.Instance.Debug($"[GENERATE TEXT] chars length: {length} result: {result}");
 
@@ -26,7 +26,7 @@ public class RandomUtility
 
     public static int Next(int min, int max)
     {
-        var result = _random.Next(min, max);
+        var result = random.Next(min, max);
         Logger.Instance.Debug($"[NEXT NUM] min: {min} max: {max} result: {result}");
 
         return result;
@@ -53,13 +53,13 @@ public class RandomUtility
     {
         var stringBuilder = new StringBuilder();
         
-        stringBuilder.Append(LatinCapitals[_random.Next(LatinCapitals.Length)]);
-        stringBuilder.Append(Numbers[_random.Next(Numbers.Length)]);
+        stringBuilder.Append(LatinCapitals[random.Next(LatinCapitals.Length)]);
+        stringBuilder.Append(Numbers[random.Next(Numbers.Length)]);
         
         var emailLetters = Regex.Matches(email.ToLower(), LatinPattern);
         if (emailLetters.Count > 0)
         {
-            stringBuilder.Append(emailLetters[_random.Next(emailLetters.Count)].Value);
+            stringBuilder.Append(emailLetters[random.Next(emailLetters.Count)].Value);
         }
         else
         {
@@ -67,13 +67,13 @@ public class RandomUtility
             throw new ArgumentException();
         }
         
-        stringBuilder.Append(CyrillicLetters[_random.Next(CyrillicLetters.Length)]);
+        stringBuilder.Append(CyrillicLetters[random.Next(CyrillicLetters.Length)]);
         
         while (stringBuilder.Length < length)
         {
-            stringBuilder.Append(AllChars[_random.Next(AllChars.Length)]);
+            stringBuilder.Append(AllChars[random.Next(AllChars.Length)]);
         }
         
-        return new string(stringBuilder.ToString().OrderBy(_ => _random.Next()).ToArray());
+        return new string(stringBuilder.ToString().OrderBy(_ => random.Next()).ToArray());
     }
 }

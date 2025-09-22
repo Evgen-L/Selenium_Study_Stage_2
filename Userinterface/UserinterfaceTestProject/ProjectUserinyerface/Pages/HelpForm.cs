@@ -8,7 +8,7 @@ namespace Userinterface.ProjectUserinyerface.Pages;
 
 public class HelpForm : Form
 {
-    private readonly IButton _closeButton = ElementFactory.GetButton(By.XPath("//*[@class='discrete']"), "Send to bottom");
+    private readonly IButton closeButton = ElementFactory.GetButton(By.XPath("//*[@class='discrete']"), "Send to bottom");
     private const string HiddenFormLocator = "//*[@class='help-form is-hidden']";
     
     public HelpForm() : base(
@@ -18,7 +18,7 @@ public class HelpForm : Form
 
     public void Close()
     {
-        _closeButton.Click();
+        closeButton.Click();
     }
     
     public bool WaitForClosed()

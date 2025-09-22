@@ -7,7 +7,7 @@ namespace Userinterface.ProjectUserinyerface.Pages;
 public class NavigationButtonsForm : Form
 {
     private const string NextLinkLocator = "//a[contains(text(), 'Next')]";
-    private readonly ILink _nextLink = ElementFactory.GetLink(By.XPath(NextLinkLocator), "Next");
+    private readonly ILink nextLink = ElementFactory.GetLink(By.XPath(NextLinkLocator), "Next");
     
     public NavigationButtonsForm() : base(
         locator: By.XPath(NextLinkLocator),
@@ -16,6 +16,6 @@ public class NavigationButtonsForm : Form
 
     public void ClickNext()
     {
-        _nextLink.Click();
+        nextLink.Click();
     }
 }

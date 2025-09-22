@@ -2,15 +2,15 @@ namespace Userinterface.Core;
 
 public abstract class Singleton<T> where T : class, new()
 {
-    private static T _instance;
+    private static T instance;
 
     public static T Instance
     {
         get
         {
-            if (_instance is null)
-                _instance = new T();
-            return _instance;
+            if (instance is null)
+                instance = new T();
+            return instance;
         }
     }
 }

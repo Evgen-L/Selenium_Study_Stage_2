@@ -5,7 +5,7 @@ namespace Userinterface.Core.Utils;
 
 public static class JsonHelper
 {
-    private static JsonSerializerOptions _options = new()
+    private static JsonSerializerOptions options = new()
     {
         PropertyNameCaseInsensitive = true,
         Converters = { new JsonStringEnumConverter() }
@@ -20,7 +20,7 @@ public static class JsonHelper
 
         var json = File.ReadAllText(path);
 
-        var result = JsonSerializer.Deserialize<T>(json, _options);
+        var result = JsonSerializer.Deserialize<T>(json, options);
 
         if (result == null)
         {

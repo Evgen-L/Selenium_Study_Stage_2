@@ -6,7 +6,7 @@ namespace Userinterface.ProjectUserinyerface.Pages;
 
 public class CookiesForm : Form
 {
-    private readonly IButton _acceptCookiesButton = ElementFactory.GetButton(By.XPath("//*[@class='button button--solid button--transparent']"), "Not really, no");
+    private readonly IButton acceptCookiesButton = ElementFactory.GetButton(By.XPath("//*[@class='button button--solid button--transparent']"), "Not really, no");
     
     public CookiesForm() : base(
         locator: By.XPath("//*[@class='cookies']"),
@@ -15,6 +15,6 @@ public class CookiesForm : Form
 
     public void AcceptCookies()
     {
-        _acceptCookiesButton.Click();
+        acceptCookiesButton.Click();
     }
 }

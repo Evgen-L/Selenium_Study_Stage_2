@@ -8,10 +8,10 @@ namespace Userinterface.ProjectUserinyerface.Pages;
 
 public class InterestForm : Form
 {
-    private readonly IButton _uploadButton = ElementFactory.GetButton(By.XPath("//a[@class='avatar-and-interests__upload-button']"), "Upload");
-    private ICheckBox _unselectAll => ElementFactory.GetCheckBox(By.XPath("//*[@for='interest_unselectall']"), "Unselect All");
-    private IList<ICheckBox> _interests => ElementFactory.FindElements<ICheckBox>(By.XPath("//*[contains(@for,'interest_')]"), "Interests");
-    private IButton _nextButton => ElementFactory.GetButton(By.XPath("//*[@class='button button--stroked button--white button--fluid']"), "Next");
+    private readonly IButton uploadButton = ElementFactory.GetButton(By.XPath("//a[@class='avatar-and-interests__upload-button']"), "Upload");
+    private ICheckBox unselectAll => ElementFactory.GetCheckBox(By.XPath("//*[@for='interest_unselectall']"), "Unselect All");
+    private IList<ICheckBox> interests => ElementFactory.FindElements<ICheckBox>(By.XPath("//*[contains(@for,'interest_')]"), "Interests");
+    private IButton nextButton => ElementFactory.GetButton(By.XPath("//*[@class='button button--stroked button--white button--fluid']"), "Next");
 
     public InterestForm() : base(
         locator: By.XPath("//*[@class='avatar-and-interests__interests-list']"),
@@ -20,7 +20,7 @@ public class InterestForm : Form
 
     public void UploadAvatar(string filePath)
     {
-        _uploadButton.Click();
+        uploadButton.Click();
         
         Thread.Sleep(ConfigManager.Instance.GetConfig().SessionSettings.WaitOpenFileDialogMilliSecondsTime);
 
@@ -31,10 +31,10 @@ public class InterestForm : Form
 
     public void ChooseRandomInterests(int count)
     {
-        _unselectAll.Check();
+        unselectAll.Check();
 
         var random = new Random();
-        var available = _interests
+        var available = interests
             .Where(i => !i.GetAttribute("id").Contains("selectall"))
             .Where(i => !i.GetAttribute("id").Contains("unselectall"))
             .OrderBy(_ => random.Next())
@@ -48,6 +48,6 @@ public class InterestForm : Form
 
     public void ClickNext()
     {
-        _nextButton.Click();
+        nextButton.Click();
     }
 }

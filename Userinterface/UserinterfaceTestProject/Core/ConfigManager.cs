@@ -5,14 +5,14 @@ namespace Userinterface.Core;
 
 public class ConfigManager : Singleton<ConfigManager>
 {
-    private Config _config;
+    private Config config;
     public Config GetConfig()
     {
-        if (_config == null)
+        if (config == null)
         {
-            _config = JsonHelper.LoadFromFile<Config>(ProjectPathsUtility.GetDataFilePath("config.json"));
+            config = JsonHelper.LoadFromFile<Config>(ProjectPathsUtility.GetDataFilePath("config.json"));
         }
         
-        return _config; 
+        return config; 
     }
 }
