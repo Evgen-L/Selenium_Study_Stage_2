@@ -13,6 +13,9 @@ public class TimerForm : Form
         locator: By.XPath(TimerLocator),
         name: "Timer Row"
     ) { }
-    
-    public string GetTextTimer() => timer.Text;
+
+    public string GetTextTimer()
+    {
+        return timer.Text;
+    }
 }
