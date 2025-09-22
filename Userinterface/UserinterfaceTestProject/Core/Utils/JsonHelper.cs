@@ -13,20 +13,9 @@ public static class JsonHelper
     
     public static T LoadFromFile<T>(string path)
     {
-        if (!File.Exists(path))
-        {
-            throw new FileNotFoundException($"JSON file not found: {path}");
-        }
-
         var json = File.ReadAllText(path);
 
-        var result = JsonSerializer.Deserialize<T>(json, options);
-
-        if (result == null)
-        {
-            throw new InvalidOperationException($"Failed to deserialize JSON file: {path}");
-        }
-        
-        return result;
+        return JsonSerializer.Deserialize<T>(json, options) 
+               ?? throw new InvalidOperationException($"Failed to deserialize JSON file: {path}");
     }
 }
