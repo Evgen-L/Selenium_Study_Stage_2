@@ -25,11 +25,9 @@ public class InterestForm : Form
     public void UploadAvatar(string filePath)
     {
         uploadButton.Click();
-        
-        Thread.Sleep(ConfigManager.Instance.GetConfig().SessionSettings.WaitOpenFileDialogMilliSecondsTime);
 
         var simulator = new InputSimulator();
-        simulator.Keyboard.TextEntry(filePath);
+        simulator.Keyboard.Sleep(ConfigManager.Instance.GetConfig().SessionSettings.WaitOpenFileDialogMilliSecondsTime).TextEntry(filePath);
         simulator.Keyboard.KeyPress(VirtualKeyCode.RETURN);
     }
 
