@@ -8,7 +8,7 @@ namespace Userinterface.ProjectUserinyerface.Tests;
 public class CardsTest : BaseUserinyerfaceTest
 {
     [Test]
-    public void Should_Be_Able_To_Complete_Cards()
+    public void ShouldBeAbleToCompleteCards()
     {
         var homeForm = new HomeForm();
         var loginForm = new LoginForm();

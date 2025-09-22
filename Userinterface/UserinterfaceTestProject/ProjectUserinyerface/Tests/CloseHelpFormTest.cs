@@ -7,7 +7,7 @@ namespace Userinterface.ProjectUserinyerface.Tests;
 public class CloseHelpFormTest : BaseUserinyerfaceTest
 {
     [Test]
-    public void Should_Be_Able_To_Close_Help_Form()
+    public void ShouldBeAbleToCloseHelpForm()
     {
         var homeForm = new HomeForm();
         var loginForm = new LoginForm();

@@ -7,7 +7,7 @@ namespace Userinterface.ProjectUserinyerface.Tests;
 public class TimerTest : BaseUserinyerfaceTest
 {
     [Test]
-    public void Value_Should_Be_Equal_To_Expected()
+    public void ValueShouldBeEqualToExpected()
     {
         var homeForm = new HomeForm();
         var loginForm = new LoginForm();

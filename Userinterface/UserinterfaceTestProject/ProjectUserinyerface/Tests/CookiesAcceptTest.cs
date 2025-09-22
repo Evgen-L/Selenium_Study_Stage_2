@@ -7,7 +7,7 @@ namespace Userinterface.ProjectUserinyerface.Tests;
 public class CookiesAcceptTest : BaseUserinyerfaceTest
 {
     [Test]
-    public void Should_Be_Able_To_Accept_Cookies()
+    public void ShouldBeAbleToAcceptCookies()
     {
         var homeForm = new HomeForm();
         var loginForm = new LoginForm();
