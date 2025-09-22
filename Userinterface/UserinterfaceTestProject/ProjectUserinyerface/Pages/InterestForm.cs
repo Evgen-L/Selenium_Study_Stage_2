@@ -12,6 +12,10 @@ public class InterestForm : Form
     private ICheckBox unselectAll => ElementFactory.GetCheckBox(By.XPath("//*[@for='interest_unselectall']"), "Unselect All");
     private IList<ICheckBox> interests => ElementFactory.FindElements<ICheckBox>(By.XPath("//*[contains(@for,'interest_')]"), "Interests");
     private IButton nextButton => ElementFactory.GetButton(By.XPath("//*[@class='button button--stroked button--white button--fluid']"), "Next");
+    
+    private const string IdAttribute = "id";
+    private const string SelectAllId = "selectall";
+    private const string UnselectAllId = "unselectall";
 
     public InterestForm() : base(
         locator: By.XPath("//*[@class='avatar-and-interests__interests-list']"),
@@ -35,8 +39,8 @@ public class InterestForm : Form
 
         var random = new Random();
         var available = interests
-            .Where(i => !i.GetAttribute("id").Contains("selectall"))
-            .Where(i => !i.GetAttribute("id").Contains("unselectall"))
+            .Where(i => !i.GetAttribute(IdAttribute).Contains(SelectAllId))
+            .Where(i => !i.GetAttribute(IdAttribute).Contains(UnselectAllId))
             .OrderBy(_ => random.Next())
             .Take(count);
 
