@@ -9,7 +9,10 @@ public abstract class Singleton<T> where T : class, new()
         get
         {
             if (instance is null)
+            {
                 instance = new T();
+            }
+
             return instance;
         }
     }
