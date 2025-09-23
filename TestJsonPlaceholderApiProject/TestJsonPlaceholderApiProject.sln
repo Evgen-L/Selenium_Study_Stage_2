@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestJsonPlaceholderApiProject", "TestJsonPlaceholderApiProject\TestJsonPlaceholderApiProject.csproj", "{4CD078F3-8140-4EB9-AF1F-C133F504FB75}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4CD078F3-8140-4EB9-AF1F-C133F504FB75}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4CD078F3-8140-4EB9-AF1F-C133F504FB75}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4CD078F3-8140-4EB9-AF1F-C133F504FB75}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4CD078F3-8140-4EB9-AF1F-C133F504FB75}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
