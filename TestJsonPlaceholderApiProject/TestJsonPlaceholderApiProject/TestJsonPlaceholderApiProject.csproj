@@ -26,9 +26,7 @@
     <ItemGroup>
       <Folder Include="Core\Models\" />
       <Folder Include="Core\Tests\" />
-      <Folder Include="Core\Utils\" />
       <Folder Include="ProjectJsonPlaceholder\Tests\" />
-      <Folder Include="Resources\" />
     </ItemGroup>
 
 </Project>
