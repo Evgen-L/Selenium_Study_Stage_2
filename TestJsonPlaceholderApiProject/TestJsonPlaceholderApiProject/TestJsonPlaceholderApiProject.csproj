@@ -23,4 +23,13 @@
         <Using Include="NUnit.Framework"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Core\Models\" />
+      <Folder Include="Core\Tests\" />
+      <Folder Include="Core\Utils\" />
+      <Folder Include="ProjectJsonPlaceholder\Models\" />
+      <Folder Include="ProjectJsonPlaceholder\Tests\" />
+      <Folder Include="Resources\" />
+    </ItemGroup>
+
 </Project>
