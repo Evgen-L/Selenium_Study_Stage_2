@@ -5,7 +5,7 @@ namespace TestJsonPlaceholderApiProject.Core.Utils;
 
 public static class JsonHelper
 {
-    private static JsonSerializerOptions options = new()
+    private static readonly JsonSerializerOptions options = new()
     {
         PropertyNameCaseInsensitive = true,
         Converters = { new JsonStringEnumConverter() }
