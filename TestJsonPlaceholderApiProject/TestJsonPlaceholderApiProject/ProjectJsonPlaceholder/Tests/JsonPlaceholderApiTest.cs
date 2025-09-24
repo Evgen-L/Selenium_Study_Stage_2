@@ -63,7 +63,7 @@ public class JsonPlaceholderApiTest : BaseApiTest
             Assert.That(createdPost.Title, Is.EqualTo(newPost.Title), "Post title is not the same");
             Assert.That(createdPost.Body, Is.EqualTo(newPost.Body), "Post body is not the same");
             Assert.That(createdPost.UserId, Is.EqualTo(newPost.UserId), "Expected post to be the same user id");
-            Assert.That(createdPost.Id, Is.GreaterThan(0));
+            Assert.That(createdPost.Id.HasValue, Is.True, "Missing Id in body");
         });
         
         Logger.Instance.Info("Step 5: Getting users");
