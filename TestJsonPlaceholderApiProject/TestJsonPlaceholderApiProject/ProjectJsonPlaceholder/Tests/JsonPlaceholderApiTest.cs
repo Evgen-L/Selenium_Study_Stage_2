@@ -77,10 +77,14 @@ public class JsonPlaceholderApiTest : BaseApiTest
         var users = usersResponse.Data;
         Assert.That(users, Is.Not.Null.And.Not.Empty);
 
-        var expectedUser = testData.UserData.Users.Find(user => user.Id == testData.UserData.SpecificUserId);
+        var expectedUser = testData.UserData.Users.FirstOrDefault(user => user.Id == testData.UserData.SpecificUserId);
         var realUserFromList = users.First(user => user.Id == testData.UserData.SpecificUserId);
-        Assert.That(realUserFromList, Is.EqualTo(expectedUser), "Received user data does not match expected data");
-        
+        Assert.Multiple(() =>
+        {
+            Assert.That(expectedUser, Is.Not.Null, "Missing expected user data for checking");
+            Assert.That(realUserFromList, Is.EqualTo(expectedUser), "Received user data does not match expected data");
+        });
+
         Logger.Instance.Info($"Step 6: Getting user with id: {testData.UserData.SpecificUserId}");
         var userResponse = client.GetUserWithId(testData.UserData.SpecificUserId);
         Assert.That(userResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Status code is not 200");
