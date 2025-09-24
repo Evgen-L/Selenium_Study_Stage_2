@@ -13,6 +13,6 @@ public class BaseApiTest
     [TearDown]
     public void TearDown()
     {
-        Logger.Instance.Info($"[END TEST] {TestContext.CurrentContext.Test.Name}\n");
+        Logger.Instance.Info($"[END TEST] {TestContext.CurrentContext.Test.Name}{Environment.NewLine}");
     }
 }
