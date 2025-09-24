@@ -1,7 +1,6 @@
 using System.Net;
 using System.Net.Mime;
 using Aquality.Selenium.Core.Logging;
-using TestJsonPlaceholderApiProject.Core;
 using TestJsonPlaceholderApiProject.Core.Tests;
 using TestJsonPlaceholderApiProject.Core.Utils;
 using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Repositories;
@@ -15,7 +14,6 @@ public class JsonPlaceholderApiTest : BaseApiTest
     {
         var client = new JsonPlaceholderApiClient();
         var testData = TestDataManager.GetTestData();
-        var config = ConfigManager.Instance.GetConfig();
         
         Logger.Instance.Info("Step 1: Getting sorted posts");
         var postsResponse =  client.GetPosts();
