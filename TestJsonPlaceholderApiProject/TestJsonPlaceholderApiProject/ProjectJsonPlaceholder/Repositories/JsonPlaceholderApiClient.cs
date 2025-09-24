@@ -1,4 +1,5 @@
 using RestSharp;
+using TestJsonPlaceholderApiProject.Core.Repositories;
 using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
 
 namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Repositories;

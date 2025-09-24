@@ -1,8 +1,7 @@
 using Aquality.Selenium.Core.Logging;
 using RestSharp;
-using TestJsonPlaceholderApiProject.Core;
 
-namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Repositories;
+namespace TestJsonPlaceholderApiProject.Core.Repositories;
 
 public abstract class BaseApiClient
 {
