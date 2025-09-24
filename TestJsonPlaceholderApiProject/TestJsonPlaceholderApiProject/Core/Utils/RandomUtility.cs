@@ -1,5 +1,4 @@
 using Aquality.Selenium.Core.Logging;
-using OpenQA.Selenium.DevTools.V137.Input;
 using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
 
 namespace TestJsonPlaceholderApiProject.Core.Utils;
