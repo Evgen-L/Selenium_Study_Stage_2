@@ -1,8 +1,6 @@
 {
   "SessionSettings": {
     "HomeUrl": "https://jsonplaceholder.typicode.com",
-    "specificPostId": 99,
-    "specificNonExistentPostId": 150,
     "emptyBodySymbol": "{}",
     "contentJsonType": "application/json"
   }
