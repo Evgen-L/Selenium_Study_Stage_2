@@ -1,10 +1,18 @@
 {
-  "posts": [
-    {
-      "userId": 10,
-      "id": 99,
-      "title": "temporibus sit alias delectus eligendi possimus magni",
-      "body": "quo deleniti praesentium dicta non quod\naut est molestias\nmolestias et officia quis nihil\nitaque dolorem quia"
-    }
-  ]
+  "PostData": {
+    "posts": [
+      {
+        "userId": 10,
+        "id": 99,
+        "title": "temporibus sit alias delectus eligendi possimus magni",
+        "body": "quo deleniti praesentium dicta non quod\naut est molestias\nmolestias et officia quis nihil\nitaque dolorem quia"
+      }
+    ],
+    "specificPostId": 99,
+    "specificNonExistentPostId": 150,
+    "postTitleLength": 10,
+    "postBodyLength": 5,
+    "specificUserId": 1,
+    "maxUserId": 200
+  },
 }
