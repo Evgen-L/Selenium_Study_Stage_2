@@ -2,8 +2,7 @@ namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models.TestData;
 
 public class PostData
 {
-    public List<Post> Posts { get; set; } = new();
-    
+    public required List<Post> Posts { get; set; }
     public int SpecificPostId { get; set; } 
     public int SpecificNonExistentPostId { get; set; }
     public int PostTitleLength { get; set; }
