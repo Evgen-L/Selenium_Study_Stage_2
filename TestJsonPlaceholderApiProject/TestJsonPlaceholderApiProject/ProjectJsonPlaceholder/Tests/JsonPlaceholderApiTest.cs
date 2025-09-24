@@ -1,4 +1,5 @@
 using System.Net;
+using System.Net.Mime;
 using Aquality.Selenium.Core.Logging;
 using TestJsonPlaceholderApiProject.Core;
 using TestJsonPlaceholderApiProject.Core.Tests;
@@ -22,7 +23,7 @@ public class JsonPlaceholderApiTest : BaseApiTest
         Assert.Multiple(() =>
         {
             Assert.That(postsResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Status code is not 200");
-            Assert.That(postsResponse.ContentType, Is.EqualTo(testData.JsonResponseDefaults.ContentJsonType), "Content type is not json");
+            Assert.That(postsResponse.ContentType, Is.EqualTo(MediaTypeNames.Application.Json), "Content type is not json");
         });
 
         var posts = postsResponse.Data;
@@ -71,7 +72,7 @@ public class JsonPlaceholderApiTest : BaseApiTest
         Assert.Multiple(() =>
         {
             Assert.That(usersResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Status code is not 200");
-            Assert.That(usersResponse.ContentType, Is.EqualTo(testData.JsonResponseDefaults.ContentJsonType), "Content type is not json");
+            Assert.That(usersResponse.ContentType, Is.EqualTo(MediaTypeNames.Application.Json), "Content type is not json");
         });
 
         var users = usersResponse.Data;
