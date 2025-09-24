@@ -2,7 +2,7 @@ namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
 
 public class Company
 {
-    public string name { get; set; }
-    public string catchPhrase { get; set; }
-    public string bs { get; set; }
+    public string Name { get; set; }
+    public string CatchPhrase { get; set; }
+    public string Bs { get; set; }
 }

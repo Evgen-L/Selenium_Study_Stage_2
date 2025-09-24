@@ -2,9 +2,9 @@ namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
 
 public class Address
 {
-    public string street { get; set; }
-    public string suite { get; set; }
-    public string city { get; set; }
-    public string zipcode { get; set; }
-    public Geo geo { get; set; }
+    public string Street { get; set; }
+    public string Suite { get; set; }
+    public string City { get; set; }
+    public string Zipcode { get; set; }
+    public Geo Geo { get; set; }
 }

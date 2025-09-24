@@ -2,12 +2,12 @@ namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
 
 public class User
 {
-    public int id { get; set; }
-    public string name { get; set; }
-    public string username { get; set; }
-    public string email { get; set; }
-    public Address address { get; set; }
-    public string phone { get; set; }
-    public string website { get; set; }
-    public Company company { get; set; }
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Username { get; set; }
+    public string Email { get; set; }
+    public Address Address { get; set; }
+    public string Phone { get; set; }
+    public string Website { get; set; }
+    public Company Company { get; set; }
 }
