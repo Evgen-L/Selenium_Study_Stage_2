@@ -1,5 +1,6 @@
 using RestSharp;
 using TestJsonPlaceholderApiProject.Core.Repositories;
+using TestJsonPlaceholderApiProject.Core.Utils;
 using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
 
 namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Repositories;
@@ -11,26 +12,26 @@ public class JsonPlaceholderApiClient : BaseApiClient
 
     public RestResponse<List<User>> GetUsers()
     {
-        return Execute<List<User>>($"/{Users}", Method.Get);
+        return Execute<List<User>>(EndPointsUtility.ConstructEndpoint(Users), Method.Get);
     }
 
     public RestResponse<User> GetUserWithId(int id)
     {
-        return Execute<User>($"/{Users}/{id}", Method.Get);
+        return Execute<User>(EndPointsUtility.ConstructEndpoint(Users, id), Method.Get);
     }
 
     public RestResponse<List<Post>> GetPosts()
     {
-        return Execute<List<Post>>($"/{Posts}", Method.Get);
+        return Execute<List<Post>>(EndPointsUtility.ConstructEndpoint(Posts), Method.Get);
     }
 
     public RestResponse<Post> GetPostWithId(int id)
     {
-        return Execute<Post>($"/{Posts}/{id}", Method.Get);
+        return Execute<Post>(EndPointsUtility.ConstructEndpoint(Posts, id), Method.Get);
     }
 
     public RestResponse<Post> CreatePost(Post newPost)
     {
-        return Execute<Post>($"/{Posts}", Method.Post, newPost);
+        return Execute<Post>(EndPointsUtility.ConstructEndpoint(Posts), Method.Post, newPost);
     }
 }
