@@ -2,7 +2,7 @@ namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
 
 public class User : IEquatable<User>
 {
-    public int Id { get; set; }
+    public int? Id { get; set; }
     public string Name { get; set; }
     public string Username { get; set; }
     public string Email { get; set; }
