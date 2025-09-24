@@ -1,3 +1,4 @@
+using Aquality.Selenium.Core.Logging;
 using RestSharp;
 using TestJsonPlaceholderApiProject.Core;
 
@@ -9,11 +10,14 @@ public abstract class BaseApiClient
 
     protected BaseApiClient()
     {
-        client = new RestClient(ConfigManager.Instance.GetConfig().SessionSettings.HomeUrl);
+        var baseUrl = ConfigManager.Instance.GetConfig().SessionSettings.HomeUrl;
+        Logger.Instance.Debug($"[{GetType().Name} INIT] Base URL: {baseUrl}");
+        client = new RestClient(baseUrl);
     }
 
     protected RestResponse<T> Execute<T>(string resourceEndPoint, Method method, object body = null)
     {
+        Logger.Instance.Debug($"[{GetType().Name} REQUEST] {method} {resourceEndPoint} {body}");
         var request = new RestRequest(resourceEndPoint, method);
 
         if (body != null)
