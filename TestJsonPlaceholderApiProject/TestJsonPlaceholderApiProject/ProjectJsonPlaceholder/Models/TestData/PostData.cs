@@ -10,9 +10,4 @@ public class PostData
     public int PostBodyLength { get; set; }
     public int MaxUserId { get; set; }
     public int SpecificUserId { get; set; }
-
-    public Post? GetPostWithId(int postId)
-    {
-        return Posts.Find(post => post.Id == postId);
-    }
 }

@@ -29,7 +29,7 @@ public class JsonPlaceholderApiTest : BaseApiTest
         Assert.That(posts.Select(p => p.Id), Is.Ordered.Ascending, "Post list is not sortered by id");
         
         Logger.Instance.Info($"Step 2: Getting post with id: {testData.PostData.SpecificPostId}");
-        var expectedPost = testData.PostData.GetPostWithId(testData.PostData.SpecificPostId);
+        var expectedPost = testData.PostData.Posts.Find(post => post.Id == testData.PostData.SpecificPostId);
         var postResponse = client.GetPostWithId(testData.PostData.SpecificPostId);
         Assert.That(postResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Status code is not 200");
         
@@ -76,7 +76,7 @@ public class JsonPlaceholderApiTest : BaseApiTest
         var users = usersResponse.Data;
         Assert.That(users, Is.Not.Null.And.Not.Empty);
 
-        var expectedUser = testData.UserData.GetUserWithId(testData.UserData.SpecificUserId);
+        var expectedUser = testData.UserData.Users.Find(user => user.Id == testData.UserData.SpecificUserId);
         var realUserFromList = users.First(user => user.Id == testData.UserData.SpecificUserId);
         Assert.That(realUserFromList, Is.EqualTo(expectedUser), "Received user data does not match expected data");
         
