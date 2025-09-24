@@ -3,6 +3,7 @@ using System.Net.Mime;
 using Aquality.Selenium.Core.Logging;
 using TestJsonPlaceholderApiProject.Core.Tests;
 using TestJsonPlaceholderApiProject.Core.Utils;
+using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
 using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Repositories;
 
 namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Tests;
@@ -26,7 +27,7 @@ public class JsonPlaceholderApiTest : BaseApiTest
 
         var posts = postsResponse.Data;
         Assert.That(posts, Is.Not.Null.And.Not.Empty, "No posts returned");
-        Assert.That(posts.Select(p => p.Id), Is.Ordered.Ascending, "Post list is not sortered by id");
+        Assert.That(posts, Is.Ordered.Ascending.By(nameof(Post.Id)), "Post list is not sortered by id");
         
         Logger.Instance.Info($"Step 2: Getting post with id: {testData.PostData.SpecificPostId}");
         var expectedPost = testData.PostData.Posts.Find(post => post.Id == testData.PostData.SpecificPostId);
