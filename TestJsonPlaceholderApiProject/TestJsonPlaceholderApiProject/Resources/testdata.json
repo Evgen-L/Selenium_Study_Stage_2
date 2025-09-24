@@ -42,5 +42,9 @@
       }
     ],
     "specificUserId": 5
+  },
+  "JsonResponseDefaults": {
+    "emptyBodySymbol": "{}",
+    "contentJsonType": "application/json"
   }
 }

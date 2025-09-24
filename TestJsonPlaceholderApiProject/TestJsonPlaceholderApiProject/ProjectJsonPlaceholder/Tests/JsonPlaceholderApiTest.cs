@@ -22,7 +22,7 @@ public class JsonPlaceholderApiTest : BaseApiTest
         Assert.Multiple(() =>
         {
             Assert.That(postsResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Status code is not 200");
-            Assert.That(postsResponse.ContentType, Is.EqualTo(config.SessionSettings.ContentJsonType), "Content type is not json");
+            Assert.That(postsResponse.ContentType, Is.EqualTo(testData.JsonResponseDefaults.ContentJsonType), "Content type is not json");
         });
 
         var posts = postsResponse.Data;
@@ -48,7 +48,7 @@ public class JsonPlaceholderApiTest : BaseApiTest
         Assert.Multiple(() =>
         {
             Assert.That(nonExistentPostResponse.StatusCode, Is.EqualTo(HttpStatusCode.NotFound), "Status code is not 404");
-            Assert.That(nonExistentPostResponse.Content?.Trim(), Is.EqualTo(config.SessionSettings.EmptyBodySymbol), "Response body is not empty");
+            Assert.That(nonExistentPostResponse.Content?.Trim(), Is.EqualTo(testData.JsonResponseDefaults.EmptyBodySymbol), "Response body is not empty");
         });
         
         Logger.Instance.Info($"Step 4: Post request to create new post with UserId: {testData.PostData.SpecificUserId}");
@@ -71,7 +71,7 @@ public class JsonPlaceholderApiTest : BaseApiTest
         Assert.Multiple(() =>
         {
             Assert.That(usersResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Status code is not 200");
-            Assert.That(usersResponse.ContentType, Is.EqualTo(config.SessionSettings.ContentJsonType), "Content type is not json");
+            Assert.That(usersResponse.ContentType, Is.EqualTo(testData.JsonResponseDefaults.ContentJsonType), "Content type is not json");
         });
 
         var users = usersResponse.Data;
