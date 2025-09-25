@@ -1,24 +1,17 @@
 namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
 
-public class Company : IEquatable<Company>
+public class Company
 {
-    public string Name { get; set; }
-    public string CatchPhrase { get; set; }
-    public string Bs { get; set; }
-
-    public bool Equals(Company? other)
-    {
-        if (other is null) return false;
-        if (ReferenceEquals(this, other)) return true;
-        return Name == other.Name && CatchPhrase == other.CatchPhrase && Bs == other.Bs;
-    }
+    public string Name { get; set; } = string.Empty;
+    public string CatchPhrase { get; set; } = string.Empty;
+    public string Bs { get; set; } = string.Empty;
 
     public override bool Equals(object? obj)
     {
-        if (obj is null) return false;
-        if (ReferenceEquals(this, obj)) return true;
-        if (obj.GetType() != GetType()) return false;
-        return Equals((Company)obj);
+        return obj is Company other 
+               && Name == other.Name 
+               && CatchPhrase == other.CatchPhrase 
+               && Bs == other.Bs;
     }
 
     public override int GetHashCode()
