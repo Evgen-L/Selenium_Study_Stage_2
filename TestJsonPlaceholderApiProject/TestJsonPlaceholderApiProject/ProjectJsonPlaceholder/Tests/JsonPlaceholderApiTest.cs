@@ -30,7 +30,9 @@ public class JsonPlaceholderApiTest : BaseApiTest
         Assert.That(posts, Is.Ordered.Ascending.By(nameof(Post.Id)), "Post list is not sortered by id");
         
         Logger.Instance.Info($"Step 2: Getting post with id: {testData.PostData.SpecificPostId}");
-        var expectedPost = testData.PostData.Posts.Find(post => post.Id == testData.PostData.SpecificPostId);
+        var expectedPost = testData.PostData.Posts.FirstOrDefault(post => post.Id == testData.PostData.SpecificPostId);
+        Assert.That(expectedPost, Is.Not.Null, $"Missing expected post data for checking with id: {testData.PostData.SpecificPostId}");
+        
         var postResponse = client.GetPostWithId(testData.PostData.SpecificPostId);
         Assert.That(postResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Status code is not 200");
         
@@ -78,10 +80,11 @@ public class JsonPlaceholderApiTest : BaseApiTest
         Assert.That(users, Is.Not.Null.And.Not.Empty);
 
         var expectedUser = testData.UserData.Users.FirstOrDefault(user => user.Id == testData.UserData.SpecificUserId);
-        var realUserFromList = users.First(user => user.Id == testData.UserData.SpecificUserId);
+        var realUserFromList = users.FirstOrDefault(user => user.Id == testData.UserData.SpecificUserId);
         Assert.Multiple(() =>
         {
-            Assert.That(expectedUser, Is.Not.Null, "Missing expected user data for checking");
+            Assert.That(expectedUser, Is.Not.Null, $"Missing expected user data for checking with id: {testData.UserData.SpecificUserId}");
+            Assert.That(realUserFromList, Is.Not.Null, $"Missing requested user data for id: {testData.UserData.SpecificUserId}");
             Assert.That(realUserFromList, Is.EqualTo(expectedUser), "Received user data does not match expected data");
         });
 
