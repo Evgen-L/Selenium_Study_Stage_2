@@ -1,0 +1,49 @@
+{
+  "PostData": {
+    "posts": [
+      {
+        "userId": 10,
+        "id": 99,
+        "title": "temporibus sit alias delectus eligendi possimus magni",
+        "body": "quo deleniti praesentium dicta non quod\naut est molestias\nmolestias et officia quis nihil\nitaque dolorem quia"
+      }
+    ],
+    "specificPostId": 99,
+    "specificNonExistentPostId": 150,
+    "postTitleLength": 10,
+    "postBodyLength": 5,
+    "specificUserId": 1,
+    "maxUserId": 200
+  },
+  "UserData": {
+    "users": [
+      {
+        "id": 5,
+        "name": "Chelsey Dietrich",
+        "username": "Kamren",
+        "email": "Lucio_Hettinger@annie.ca",
+        "address": {
+          "street": "Skiles Walks",
+          "suite": "Suite 351",
+          "city": "Roscoeview",
+          "zipcode": "33263",
+          "geo": {
+            "lat": "-31.8129",
+            "lng": "62.5342"
+          }
+        },
+        "phone": "(254)954-1289",
+        "website": "demarco.info",
+        "company": {
+          "name": "Keebler LLC",
+          "catchPhrase": "User-centric fault-tolerant solution",
+          "bs": "revolutionize end-to-end systems"
+        }
+      }
+    ],
+    "specificUserId": 5
+  },
+  "JsonResponseDefaults": {
+    "emptyBodySymbol": "{}"
+  }
+}
