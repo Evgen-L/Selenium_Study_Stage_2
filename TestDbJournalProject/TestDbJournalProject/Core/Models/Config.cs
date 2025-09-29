@@ -1,4 +1,4 @@
-namespace TestJsonPlaceholderApiProject.Core.Models;
+namespace TestDbJournalProject.Core.Models;
 
 public class Config
 {

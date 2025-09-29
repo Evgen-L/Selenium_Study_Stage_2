@@ -1,4 +1,4 @@
-using TestJsonPlaceholderApiProject.Core.Models;
+using TestDbJournalProject.Core.Models;
 using TestJsonPlaceholderApiProject.Core.Utils;
 
 namespace TestJsonPlaceholderApiProject.Core;
