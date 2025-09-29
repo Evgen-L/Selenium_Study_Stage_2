@@ -3,17 +3,18 @@ using TestJsonPlaceholderApiProject.Core;
 
 namespace TestDbJournalProject.Core;
 
-/// <summary>
-/// Вынести параметры строки в конфиг 
-/// </summary>
 public static class DatabaseProvider
 {
-    private const string ConnectionString = "Server=localhost;Database=union_reporting;Uid=root;Pwd=MySQL;";
-
     public static MySqlConnection CreateConnection()
     {
-        var connection = new MySqlConnection(ConnectionString);
+        var connection = new MySqlConnection(GetConnection());
         connection.Open();
         return connection;
+    }
+
+    private static string GetConnection()
+    {
+        var dbInfo = ConfigManager.Instance.GetConfig().SessionSettings.DatabaseInfo;
+        return string.Format(dbInfo.Connection);
     }
 }

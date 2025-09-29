@@ -32,7 +32,7 @@ public class TestRepository : GenericDbRepository<Test>
         cmd.Parameters.AddWithValue("@start_time", entity.StartTime);
         cmd.Parameters.AddWithValue("@end_time", entity.EndTime);
         cmd.Parameters.AddWithValue("@env", entity.Env);
-        cmd.Parameters.AddWithValue("@browser", entity.Browser ?? string.Empty);
+        cmd.Parameters.AddWithValue("@browser", entity.Browser!);
         cmd.Parameters.AddWithValue("@author_id", entity.AuthorId);
         
         return Convert.ToInt64(cmd.ExecuteScalar());

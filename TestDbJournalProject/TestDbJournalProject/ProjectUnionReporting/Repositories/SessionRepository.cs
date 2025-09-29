@@ -18,7 +18,7 @@ public class SessionRepository : GenericDbRepository<Session>
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand($"{InsertQuery}; {LastIdQuery}", conn);
         cmd.Parameters.AddWithValue("@session_key", entity.SessionKey);
-        cmd.Parameters.AddWithValue("@build_number", entity.BuildNumber);
+        cmd.Parameters.AddWithValue("@build_number", entity.BuildNumber!);
         return Convert.ToInt64(cmd.ExecuteScalar());
     }
 
