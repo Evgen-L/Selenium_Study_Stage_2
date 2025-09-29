@@ -1,13 +1,16 @@
 using System.Net;
 using System.Net.Mime;
 using Aquality.Selenium.Core.Logging;
+using TestDbJournalProject.Core;
 using TestDbJournalProject.Core.Tests;
+using TestJsonPlaceholderApiProject.Core;
 using TestJsonPlaceholderApiProject.Core.Utils;
 using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder;
 using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models;
+using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models.TestData;
 using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Repositories;
 
-namespace TestDbJournalProject.ProjectUnionReporting.Tests.JsonPlaceholder;
+namespace TestDbJournalProject.ProjectUnionReporting.Tests;
 
 public class JsonPlaceholderApiTest : BaseTest
 {
@@ -15,7 +18,7 @@ public class JsonPlaceholderApiTest : BaseTest
     public void ApiWorksCorrectly()
     {
         var client = new JsonPlaceholderApiClient();
-        var testData = TestDataManager.GetTestData();
+        var testData = TestDataManager<TestData>.GetTestData(ConfigManager.Instance.GetConfig().TestDataPath.JsonPlaceholderFileName);
         
         Logger.Instance.Info("Step 1: Getting sorted posts");
         var postsResponse =  client.GetPosts();
