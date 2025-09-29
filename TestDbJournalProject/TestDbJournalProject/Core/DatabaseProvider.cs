@@ -1,5 +1,4 @@
 using MySql.Data.MySqlClient;
-using TestJsonPlaceholderApiProject.Core;
 
 namespace TestDbJournalProject.Core;
 
