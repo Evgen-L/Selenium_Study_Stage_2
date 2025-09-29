@@ -3,7 +3,6 @@ using NUnit.Framework.Interfaces;
 using TestDbJournalProject.Core.Models;
 using TestDbJournalProject.ProjectUnionReporting.Models;
 using TestDbJournalProject.ProjectUnionReporting.Repositories;
-using TestJsonPlaceholderApiProject.Core;
 
 namespace TestDbJournalProject.Core.Utils;
 
@@ -46,7 +45,7 @@ public static class TestRecorder
         return test;
     }
 
-    private static Author EnsureAuthor(AuthorInfo authorInfo)
+    public static Author EnsureAuthor(AuthorInfo authorInfo)
     {
         var authorRepo = new AuthorRepository();
         var author = authorRepo.GetAll()
@@ -71,7 +70,7 @@ public static class TestRecorder
         return newAuthor;
     }
 
-    private static Project EnsureProject(ProjectInfo projectInfo)
+    public static Project EnsureProject(ProjectInfo projectInfo)
     {
         var projectRepo = new ProjectRepository();
         var project = projectRepo.GetAll().FirstOrDefault(p => p.Name == projectInfo.Name);
@@ -88,11 +87,11 @@ public static class TestRecorder
         return newProject;
     }
 
-    private static Session EnsureSession(string sessionKey, long? buildNumber)
+    public static Session EnsureSession(string sessionKey, long? buildNumber)
     {
         var sessionRepo = new SessionRepository();
         var session = sessionRepo.GetAll()
-            .FirstOrDefault(s => s.SessionKey == sessionKey && s.BuildNumber == buildNumber);
+            .FirstOrDefault(session => session.SessionKey == sessionKey && session.BuildNumber == buildNumber);
         
         if (session != null)
         {
