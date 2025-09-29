@@ -1,0 +1,6 @@
+{
+  "repeatingDigitsNum": 2,
+  "maxRepeatingDigitsIdTestsNum": 10,
+  "mockTestSecondsRunTime": 3,
+  "MockTestStatusIds": [1, 2, 3]
+}

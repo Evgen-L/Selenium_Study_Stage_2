@@ -1,7 +1,8 @@
 using TestDbJournalProject.Core.Models;
+using TestJsonPlaceholderApiProject.Core;
 using TestJsonPlaceholderApiProject.Core.Utils;
 
-namespace TestJsonPlaceholderApiProject.Core;
+namespace TestDbJournalProject.Core;
 
 public class ConfigManager : Singleton<ConfigManager>
 {

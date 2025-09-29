@@ -13,5 +13,9 @@
       "name": "TestJsonPlaceholderApi",
       "buildNumber": 1
     }
+  },
+  "TestDataPath": {
+    "jsonPlaceholderFileName": "jsonPlaceholder-testdata.json",
+    "dbFileName": "db-testdata.json"
   }
 }
