@@ -8,16 +8,22 @@ namespace TestDbJournalProject.ProjectUnionReporting.Repositories;
 public class ProjectRepository : GenericDbRepository<Project>
 {
     private const string InsertQuery = "INSERT INTO project (name) VALUES (@name)";
-    private const string UpdateQuery = "UPDATE project SET name = @name WHERE id = @id";
-    private const string DeleteQuery = "DELETE FROM project WHERE id = @id";
-    private const string GetByIdQuery = "SELECT * FROM project WHERE id = @id";
+    private const string UpdateQuery = "UPDATE project SET name=@name WHERE id=@id";
+    private const string DeleteQuery = "DELETE FROM project WHERE id=@id";
+    private const string GetByIdQuery = "SELECT * FROM project WHERE id=@id";
     private const string GetAllQuery = "SELECT * FROM project";
+
+    private const string ParamId = "@id";
+    private const string ParamName = "@name";
+
+    private const string ColId = "id";
+    private const string ColName = "name";
 
     public override long Create(Project entity)
     {
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand($"{InsertQuery}; {LastIdQuery}", conn);
-        cmd.Parameters.AddWithValue("@name", entity.Name);
+        cmd.Parameters.AddWithValue(ParamName, entity.Name);
         return Convert.ToInt64(cmd.ExecuteScalar());
     }
 
@@ -25,8 +31,7 @@ public class ProjectRepository : GenericDbRepository<Project>
     {
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand(GetByIdQuery, conn);
-        cmd.Parameters.AddWithValue("@id", id);
-
+        cmd.Parameters.AddWithValue(ParamId, id);
         using var reader = cmd.ExecuteReader();
         return reader.Read() ? Map(reader) : null;
     }
@@ -37,10 +42,7 @@ public class ProjectRepository : GenericDbRepository<Project>
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand(GetAllQuery, conn);
         using var reader = cmd.ExecuteReader();
-
-        while (reader.Read())
-            list.Add(Map(reader));
-
+        while (reader.Read()) list.Add(Map(reader));
         return list;
     }
 
@@ -48,8 +50,8 @@ public class ProjectRepository : GenericDbRepository<Project>
     {
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand(UpdateQuery, conn);
-        cmd.Parameters.AddWithValue("@id", entity.Id);
-        cmd.Parameters.AddWithValue("@name", entity.Name);
+        cmd.Parameters.AddWithValue(ParamId, entity.Id);
+        cmd.Parameters.AddWithValue(ParamName, entity.Name);
         cmd.ExecuteNonQuery();
     }
 
@@ -57,7 +59,7 @@ public class ProjectRepository : GenericDbRepository<Project>
     {
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand(DeleteQuery, conn);
-        cmd.Parameters.AddWithValue("@id", id);
+        cmd.Parameters.AddWithValue(ParamId, id);
         cmd.ExecuteNonQuery();
     }
 
@@ -65,8 +67,8 @@ public class ProjectRepository : GenericDbRepository<Project>
     {
         return new Project
         {
-            Id = Convert.ToInt64(reader["id"]),
-            Name = reader["name"].ToString()
+            Id = Convert.ToInt64(reader[ColId]),
+            Name = reader[ColName].ToString() ?? string.Empty
         };
     }
 }

@@ -13,12 +13,20 @@ public class SessionRepository : GenericDbRepository<Session>
     private const string GetByIdQuery = "SELECT * FROM session WHERE id=@id";
     private const string GetAllQuery = "SELECT * FROM session";
 
+    private const string ParamId = "@id";
+    private const string ParamSessionKey = "@session_key";
+    private const string ParamBuildNumber = "@build_number";
+
+    private const string ColId = "id";
+    private const string ColSessionKey = "session_key";
+    private const string ColBuildNumber = "build_number";
+
     public override long Create(Session entity)
     {
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand($"{InsertQuery}; {LastIdQuery}", conn);
-        cmd.Parameters.AddWithValue("@session_key", entity.SessionKey);
-        cmd.Parameters.AddWithValue("@build_number", entity.BuildNumber!);
+        cmd.Parameters.AddWithValue(ParamSessionKey, entity.SessionKey);
+        cmd.Parameters.AddWithValue(ParamBuildNumber, entity.BuildNumber);
         return Convert.ToInt64(cmd.ExecuteScalar());
     }
 
@@ -26,7 +34,7 @@ public class SessionRepository : GenericDbRepository<Session>
     {
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand(GetByIdQuery, conn);
-        cmd.Parameters.AddWithValue("@id", id);
+        cmd.Parameters.AddWithValue(ParamId, id);
         using var reader = cmd.ExecuteReader();
         return reader.Read() ? Map(reader) : null;
     }
@@ -45,9 +53,9 @@ public class SessionRepository : GenericDbRepository<Session>
     {
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand(UpdateQuery, conn);
-        cmd.Parameters.AddWithValue("@id", entity.Id);
-        cmd.Parameters.AddWithValue("@session_key", entity.SessionKey);
-        cmd.Parameters.AddWithValue("@build_number", entity.BuildNumber);
+        cmd.Parameters.AddWithValue(ParamId, entity.Id);
+        cmd.Parameters.AddWithValue(ParamSessionKey, entity.SessionKey);
+        cmd.Parameters.AddWithValue(ParamBuildNumber, entity.BuildNumber);
         cmd.ExecuteNonQuery();
     }
 
@@ -55,7 +63,7 @@ public class SessionRepository : GenericDbRepository<Session>
     {
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand(DeleteQuery, conn);
-        cmd.Parameters.AddWithValue("@id", id);
+        cmd.Parameters.AddWithValue(ParamId, id);
         cmd.ExecuteNonQuery();
     }
 
@@ -63,9 +71,9 @@ public class SessionRepository : GenericDbRepository<Session>
     {
         return new Session
         {
-            Id = Convert.ToInt64(reader["id"]),
-            SessionKey = reader["session_key"].ToString() ?? string.Empty,
-            BuildNumber = Convert.ToInt64(reader["build_number"])
+            Id = Convert.ToInt64(reader[ColId]),
+            SessionKey = reader[ColSessionKey].ToString() ?? string.Empty,
+            BuildNumber = Convert.ToInt64(reader[ColBuildNumber])
         };
     }
 }
