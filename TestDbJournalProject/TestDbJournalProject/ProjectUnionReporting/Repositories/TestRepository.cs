@@ -97,7 +97,7 @@ public class TestRepository : GenericDbRepository<Test>
             EndTime = reader["end_time"] as DateTime?,
             Env = reader["env"].ToString() ?? string.Empty,
             Browser = reader["browser"].ToString(),
-            AuthorId = Convert.ToInt64(reader["author_id"])
+            AuthorId = reader["author_id"] != DBNull.Value ? Convert.ToInt64(reader["author_id"]) : null
         };
     }
 }
