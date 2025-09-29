@@ -1,5 +1,7 @@
 using Aquality.Selenium.Core.Logging;
 using TestDbJournalProject.Core.Utils;
+using TestDbJournalProject.ProjectUnionReporting;
+using TestDbJournalProject.ProjectUnionReporting.Models.TestData;
 using TestDbJournalProject.ProjectUnionReporting.Repositories;
 
 namespace TestDbJournalProject.Core.Tests;
@@ -22,8 +24,9 @@ public class BaseTest
         
         Logger.Instance.Info("[LOG] Test record in DB");
         var testRepo = new TestRepository();
+        var dbTestData = TestDataManager<DbTestData>.GetTestData(ConfigManager.Instance.GetConfig().TestDataPath.DbFileName);
         var endTime = DateTime.UtcNow;
-        var recordedTest = testRepo.GetById(TestRecorder.RecordTestFromContext(TestContext.CurrentContext, startTime, endTime).Id);
+        var recordedTest = testRepo.GetById(TestRecorder.RecordTestFromContext(TestContext.CurrentContext, startTime, endTime, dbTestData.StatusIds).Id);
         
         Assert.That(recordedTest, Is.Not.Null, "Test Recorder was not recorded.");
 

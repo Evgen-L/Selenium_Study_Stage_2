@@ -2,22 +2,23 @@ using Aquality.Selenium.Core.Logging;
 using NUnit.Framework.Interfaces;
 using TestDbJournalProject.Core.Models;
 using TestDbJournalProject.ProjectUnionReporting.Models;
+using TestDbJournalProject.ProjectUnionReporting.Models.TestData;
 using TestDbJournalProject.ProjectUnionReporting.Repositories;
 
 namespace TestDbJournalProject.Core.Utils;
 
 public static class TestRecorder
 {
-    public static Test RecordTestFromContext(TestContext testContext, DateTime startTime, DateTime endTime)
+    public static Test RecordTestFromContext(TestContext testContext, DateTime startTime, DateTime endTime, StatusIds statusIds)
     {
         var testRepo = new TestRepository();
         
         var statusId = testContext.Result.Outcome.Status switch
         {
-            TestStatus.Passed => 1,
-            TestStatus.Failed => 2,
-            TestStatus.Skipped => 3,
-            _ => 3
+            TestStatus.Passed => statusIds.Passed,
+            TestStatus.Failed => statusIds.Failed,
+            TestStatus.Skipped => statusIds.Skipped,
+            _ => statusIds.Skipped
         };
 
         var sessionSettings = ConfigManager.Instance.GetConfig().SessionSettings;

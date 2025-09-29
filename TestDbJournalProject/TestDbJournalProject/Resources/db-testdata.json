@@ -2,5 +2,10 @@
   "repeatingDigitsNum": 2,
   "maxRepeatingDigitsIdTestsNum": 10,
   "mockTestSecondsRunTime": 3,
-  "MockTestStatusIds": [1, 2, 3]
+  "MockTestStatusIds": [1, 2, 3],
+  "StatusIds": {
+    "Passed": 1,
+    "Failed": 2,
+    "Skipped": 3
+  }
 }
