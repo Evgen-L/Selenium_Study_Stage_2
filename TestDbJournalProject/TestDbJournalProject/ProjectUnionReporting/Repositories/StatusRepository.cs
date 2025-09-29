@@ -13,12 +13,12 @@ public class StatusRepository : GenericDbRepository<Status>
     private const string GetByIdQuery = "SELECT * FROM status WHERE id=@id";
     private const string GetAllQuery = "SELECT * FROM status";
 
-    public override void Create(Status entity)
+    public override long Create(Status entity)
     {
         using var conn = DatabaseProvider.CreateConnection();
-        using var cmd = new MySqlCommand(InsertQuery, conn);
+        using var cmd = new MySqlCommand($"{InsertQuery}; {LastIdQuery}", conn);
         cmd.Parameters.AddWithValue("@name", entity.Name);
-        cmd.ExecuteNonQuery();
+        return Convert.ToInt64(cmd.ExecuteScalar());
     }
 
     public override Status? GetById(long id)

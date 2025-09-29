@@ -13,14 +13,15 @@ public class AuthorRepository : GenericDbRepository<Author>
     private const string GetByIdQuery = "SELECT * FROM author WHERE id=@id";
     private const string GetAllQuery = "SELECT * FROM author";
 
-    public override void Create(Author entity)
+    public override long Create(Author entity)
     {
         using var conn = DatabaseProvider.CreateConnection();
-        using var cmd = new MySqlCommand(InsertQuery, conn);
+        using var cmd = new MySqlCommand($"{InsertQuery}; {LastIdQuery}", conn);
         cmd.Parameters.AddWithValue("@name", entity.Name);
         cmd.Parameters.AddWithValue("@login", entity.Login);
         cmd.Parameters.AddWithValue("@email", entity.Email);
-        cmd.ExecuteNonQuery();
+        
+        return Convert.ToInt64(cmd.ExecuteScalar());
     }
 
     public override Author? GetById(long id)

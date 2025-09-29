@@ -13,12 +13,12 @@ public class ProjectRepository : GenericDbRepository<Project>
     private const string GetByIdQuery = "SELECT * FROM project WHERE id = @id";
     private const string GetAllQuery = "SELECT * FROM project";
 
-    public override void Create(Project entity)
+    public override long Create(Project entity)
     {
         using var conn = DatabaseProvider.CreateConnection();
-        using var cmd = new MySqlCommand(InsertQuery, conn);
+        using var cmd = new MySqlCommand($"{InsertQuery}; {LastIdQuery}", conn);
         cmd.Parameters.AddWithValue("@name", entity.Name);
-        cmd.ExecuteNonQuery();
+        return Convert.ToInt64(cmd.ExecuteScalar());
     }
 
     public override Project? GetById(long id)

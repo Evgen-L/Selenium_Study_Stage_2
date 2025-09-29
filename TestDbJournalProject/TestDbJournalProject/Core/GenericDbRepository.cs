@@ -4,7 +4,8 @@ namespace TestDbJournalProject.Core;
 
 public abstract class GenericDbRepository<T> where T : class
 {
-    public abstract void Create(T entity);
+    protected const string LastIdQuery = "SELECT LAST_INSERT_ID();";
+    public abstract long Create(T entity);
     public abstract T? GetById(long id);
     public abstract IEnumerable<T> GetAll();
     public abstract void Update(T entity);

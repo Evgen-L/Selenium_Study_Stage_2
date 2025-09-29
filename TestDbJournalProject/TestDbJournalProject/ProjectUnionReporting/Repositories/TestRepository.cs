@@ -20,10 +20,10 @@ public class TestRepository : GenericDbRepository<Test>
     private const string GetByIdQuery = "SELECT * FROM test WHERE id=@id";
     private const string GetAllQuery = "SELECT * FROM test";
 
-    public override void Create(Test entity)
+    public override long Create(Test entity)
     {
         using var conn = DatabaseProvider.CreateConnection();
-        using var cmd = new MySqlCommand(InsertQuery, conn);
+        using var cmd = new MySqlCommand($"{InsertQuery}; {LastIdQuery}", conn);
         cmd.Parameters.AddWithValue("@name", entity.Name);
         cmd.Parameters.AddWithValue("@status_id", entity.StatusId);
         cmd.Parameters.AddWithValue("@method_name", entity.MethodName);
@@ -34,7 +34,8 @@ public class TestRepository : GenericDbRepository<Test>
         cmd.Parameters.AddWithValue("@env", entity.Env);
         cmd.Parameters.AddWithValue("@browser", entity.Browser ?? string.Empty);
         cmd.Parameters.AddWithValue("@author_id", entity.AuthorId);
-        cmd.ExecuteNonQuery();
+        
+        return Convert.ToInt64(cmd.ExecuteScalar());
     }
 
     public override Test? GetById(long id)
@@ -96,7 +97,7 @@ public class TestRepository : GenericDbRepository<Test>
             EndTime = reader["end_time"] as DateTime?,
             Env = reader["env"].ToString() ?? string.Empty,
             Browser = reader["browser"].ToString(),
-            AuthorId = reader["author_id"] as long?
+            AuthorId = Convert.ToInt64(reader["author_id"])
         };
     }
 }

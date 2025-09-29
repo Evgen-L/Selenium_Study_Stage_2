@@ -13,13 +13,13 @@ public class SessionRepository : GenericDbRepository<Session>
     private const string GetByIdQuery = "SELECT * FROM session WHERE id=@id";
     private const string GetAllQuery = "SELECT * FROM session";
 
-    public override void Create(Session entity)
+    public override long Create(Session entity)
     {
         using var conn = DatabaseProvider.CreateConnection();
-        using var cmd = new MySqlCommand(InsertQuery, conn);
+        using var cmd = new MySqlCommand($"{InsertQuery}; {LastIdQuery}", conn);
         cmd.Parameters.AddWithValue("@session_key", entity.SessionKey);
         cmd.Parameters.AddWithValue("@build_number", entity.BuildNumber);
-        cmd.ExecuteNonQuery();
+        return Convert.ToInt64(cmd.ExecuteScalar());
     }
 
     public override Session? GetById(long id)
