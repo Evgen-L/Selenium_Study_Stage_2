@@ -26,7 +26,6 @@
 
     <ItemGroup>
       <Folder Include="Core\Tests\" />
-      <Folder Include="Core\Utils\" />
       <Folder Include="ProjectUnionReporting\Models\TestData\" />
       <Folder Include="References\" />
     </ItemGroup>
