@@ -1,8 +1,7 @@
 using Aquality.Selenium.Core.Logging;
 using TestJsonPlaceholderApiProject.Core.Utils;
-using TestJsonPlaceholderApiProject.ProjectJsonPlaceholder.Models.TestData;
 
-namespace TestJsonPlaceholderApiProject.ProjectJsonPlaceholder;
+namespace TestDbJournalProject.ProjectUnionReporting;
 
 public class TestDataManager<T>
 {
