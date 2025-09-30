@@ -2,12 +2,12 @@
   "SessionSettings": {
     "HomeUrl": "https://jsonplaceholder.typicode.com/",
     "DatabaseInfo": {
-      "connection": "Server=localhost;Database=union_reporting;Uid=root;Pwd=MySQL;"
+      "connection": ""
     },
     "AuthorInfo": {
-      "name": "Evgeniy Liakishev",
-      "login": "Evgeniy-L",
-      "email": "e.liakishev@gmail.com"
+      "name": "",
+      "login": "",
+      "email": ""
     },
     "ProjectInfo": {
       "name": "TestJsonPlaceholderApi",

@@ -90,7 +90,7 @@
 
 Клонируйте репозиторий:
 git clone https://github.com/tquality-education/e.liakishev.git
-Перейдите в ветку "db_journal"
+Перейдите в ветку **"db_journal"**
 Откройте проект в JetBrains Rider.
 
 Установите NuGet пакеты:
@@ -102,6 +102,19 @@ git clone https://github.com/tquality-education/e.liakishev.git
 
 ## Перед запуском тестов
 Настройте config.json, db-testdata.json, jsonPlaceholder-testdata.json
+
+### config.json
+
+#### Подключение к БД
+Для работы с Базой Данных union-reporting необходимо задать конфигурацию подключения для ключа "connection" в DataBaseInfo сессионных настроек.
+Пример для локального взаимодействия с БД: 
+"connection": "Server=localhost;Database=union_reporting;Uid=root;Pwd=MySQL;"
+Вместо **localhost**, **union_reporting**, **root**, **MySQL** можно подставить свои параметры.
+
+#### Пользователь системы
+Также в разделе AuthorInfo необходимо указать свои данные(см. ключи name, login, email) пользователя данной системой.
+
+Обратите внимание на то, что при клонировании репозитория по умолчанию для этих ключей заданы пустые строки и для работы необходимо **самостоятельно** поставить значения. Без них запуск тестов будет невозможным. 
 
 ## Запустите тесты:
 
