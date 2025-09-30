@@ -42,7 +42,12 @@ public class ProjectRepository : GenericDbRepository<Project>
         using var conn = DatabaseProvider.CreateConnection();
         using var cmd = new MySqlCommand(GetAllQuery, conn);
         using var reader = cmd.ExecuteReader();
-        while (reader.Read()) list.Add(Map(reader));
+        
+        while (reader.Read())
+        {
+            list.Add(Map(reader));
+        }
+        
         return list;
     }
 
