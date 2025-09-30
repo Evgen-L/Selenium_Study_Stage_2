@@ -51,7 +51,7 @@ public static class TestRecorder
         var authorRepo = new AuthorRepository();
         var author = authorRepo.GetAll()
             .FirstOrDefault(
-                a => (a.Login == authorInfo.Login || a.Email == authorInfo.Email) && a.Name == authorInfo.Name);
+                author => (author.Login == authorInfo.Login || author.Email == authorInfo.Email) && author.Name == authorInfo.Name);
 
         if (author != null)
         {
@@ -74,7 +74,7 @@ public static class TestRecorder
     public static Project EnsureProject(ProjectInfo projectInfo)
     {
         var projectRepo = new ProjectRepository();
-        var project = projectRepo.GetAll().FirstOrDefault(p => p.Name == projectInfo.Name);
+        var project = projectRepo.GetAll().FirstOrDefault(project => project.Name == projectInfo.Name);
         
         if (project != null)
         {

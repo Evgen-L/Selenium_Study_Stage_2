@@ -19,8 +19,8 @@ public class MockRunnerTest
 
         var selectedTests = testRepo.GetAll()
             .Where(test => test.Id.ToString()
-                .GroupBy(d => d)
-                .Any(g => g.Count() >= dbTestData.RepeatingDigitsNum))
+                .GroupBy(digit => digit)
+                .Any(digitGroup => digitGroup.Count() >= dbTestData.RepeatingDigitsNum))
             .Take(dbTestData.MaxRepeatingDigitsIdTestsNum)
             .ToList();
 
