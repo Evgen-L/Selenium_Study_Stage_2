@@ -32,8 +32,7 @@ public class TestRepository : GenericDbRepository<Test>
     private const string ParamEnv = "@env";
     private const string ParamBrowser = "@browser";
     private const string ParamAuthorId = "@author_id";
-
-    // Колонки
+    
     private const string ColId = "id";
     private const string ColName = "name";
     private const string ColStatusId = "status_id";
