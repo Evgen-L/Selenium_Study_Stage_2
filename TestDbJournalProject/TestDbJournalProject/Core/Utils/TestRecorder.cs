@@ -23,9 +23,9 @@ public static class TestRecorder
 
         var sessionSettings = ConfigManager.Instance.GetConfig().SessionSettings;
         
-        var author = EnsureAuthor(sessionSettings.AuthorInfo);
-        var project = EnsureProject(sessionSettings.ProjectInfo);
-        var session = EnsureSession($"{DateTime.UtcNow:yyyyMMddHHmmss}", sessionSettings.ProjectInfo.BuildNumber);
+        var author = GetOrCreateAuthor(sessionSettings.AuthorInfo);
+        var project = GetOrCreateProject(sessionSettings.ProjectInfo);
+        var session = GetOrCreateSession($"{DateTime.UtcNow:yyyyMMddHHmmss}", sessionSettings.ProjectInfo.BuildNumber);
         
         var test = new Test
         {
@@ -46,7 +46,7 @@ public static class TestRecorder
         return test;
     }
 
-    public static Author EnsureAuthor(AuthorInfo authorInfo)
+    public static Author GetOrCreateAuthor(AuthorInfo authorInfo)
     {
         var authorRepo = new AuthorRepository();
         var author = authorRepo.GetAll()
@@ -71,7 +71,7 @@ public static class TestRecorder
         return newAuthor;
     }
 
-    public static Project EnsureProject(ProjectInfo projectInfo)
+    public static Project GetOrCreateProject(ProjectInfo projectInfo)
     {
         var projectRepo = new ProjectRepository();
         var project = projectRepo.GetAll().FirstOrDefault(project => project.Name == projectInfo.Name);
@@ -88,7 +88,7 @@ public static class TestRecorder
         return newProject;
     }
 
-    public static Session EnsureSession(string sessionKey, long? buildNumber)
+    public static Session GetOrCreateSession(string sessionKey, long? buildNumber)
     {
         var sessionRepo = new SessionRepository();
         var session = sessionRepo.GetAll()

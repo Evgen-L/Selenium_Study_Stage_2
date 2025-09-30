@@ -32,15 +32,15 @@ public class MockRunnerTest
             {
                 Name = original.Name,
                 MethodName = original.MethodName,
-                ProjectId = TestRecorder.EnsureProject(sessionSettings.ProjectInfo).Id,
-                SessionId = TestRecorder.EnsureSession(
+                ProjectId = TestRecorder.GetOrCreateProject(sessionSettings.ProjectInfo).Id,
+                SessionId = TestRecorder.GetOrCreateSession(
                     $"{DateTime.UtcNow:yyyyMMddHHmmss}",
                     sessionSettings.ProjectInfo.BuildNumber).Id,
                 StartTime = DateTime.UtcNow,
                 EndTime = DateTime.UtcNow.AddSeconds(dbTestData.MockTestSecondsRunTime),
                 Env = Environment.UserName,
                 Browser = sessionSettings.Browser,
-                AuthorId = TestRecorder.EnsureAuthor(sessionSettings.AuthorInfo).Id
+                AuthorId = TestRecorder.GetOrCreateAuthor(sessionSettings.AuthorInfo).Id
             };
 
             copyTest.Id = testRepo.Create(copyTest);
