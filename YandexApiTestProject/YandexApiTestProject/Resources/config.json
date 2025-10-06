@@ -1,5 +1,6 @@
 {
   "SessionSettings": {
-    "HomeUrl": "https://disk.yandex.ru/"
+    "HomeUrl": "https://disk.yandex.ru/",
+    "RequestUrl": "https://cloud-api.yandex.net/v1/disk"
   }
 }

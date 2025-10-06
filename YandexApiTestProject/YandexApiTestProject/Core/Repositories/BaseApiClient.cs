@@ -10,7 +10,7 @@ public abstract class BaseApiClient
 
     protected BaseApiClient()
     {
-        var baseUrl = ConfigManager.Instance.GetConfig().SessionSettings.HomeUrl;
+        var baseUrl = ConfigManager.Instance.GetConfig().SessionSettings.RequestUrl;
         Logger.Instance.Debug($"[{GetType().Name} INIT] Base URL: {baseUrl}");
         client = new RestClient(baseUrl);
     }
