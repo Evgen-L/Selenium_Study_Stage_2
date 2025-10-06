@@ -1,4 +1,4 @@
-namespace TestJsonPlaceholderApiProject.Core.Models;
+namespace YandexApiTestProject.Core.Models;
 
 public class SessionSettings
 {

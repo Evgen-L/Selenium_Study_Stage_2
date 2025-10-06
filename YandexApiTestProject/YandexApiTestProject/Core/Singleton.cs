@@ -1,4 +1,4 @@
-namespace Userinterface.Core;
+namespace YandexApiTestProject.Core;
 
 public abstract class Singleton<T> where T : class, new()
 {
