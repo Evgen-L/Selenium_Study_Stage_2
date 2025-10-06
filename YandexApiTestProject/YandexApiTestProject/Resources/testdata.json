@@ -1,0 +1,14 @@
+{
+  "UserData": {
+    "login": <type_your_login>,
+    "password": <type_your_password>
+  },
+  "AppData": {
+    "clientId": <type_your_client_id>,
+    "clientSecret": <type_your_client_secret>,
+    "token": <type_your_token>
+  },
+  "Resources": {
+    "testImagePath": "Images\\stambul.png"
+  }
+}
