@@ -26,7 +26,6 @@
     <ItemGroup>
       <Folder Include="Core\Repositories\" />
       <Folder Include="Core\Tests\" />
-      <Folder Include="Core\Utils\" />
       <Folder Include="ProjectYandexApi\Models\TestData\" />
       <Folder Include="ProjectYandexApi\Pages\" />
       <Folder Include="ProjectYandexApi\Tests\" />
