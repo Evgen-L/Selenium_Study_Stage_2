@@ -1,4 +1,4 @@
-namespace TestJsonPlaceholderApiProject.Core.Utils;
+namespace YandexApiTestProject.Core.Utils;
 
 public static class ProjectPathsUtility
 {

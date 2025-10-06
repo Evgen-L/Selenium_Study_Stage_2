@@ -1,4 +1,3 @@
-using TestJsonPlaceholderApiProject.Core.Utils;
 using YandexApiTestProject.Core.Models;
 using YandexApiTestProject.Core.Utils;
 
