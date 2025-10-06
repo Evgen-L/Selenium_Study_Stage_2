@@ -8,7 +8,7 @@
     "clientSecret": <type_your_client_secret>,
     "token": <type_your_token>
   },
-  "Resources": {
+  "ResourcesData": {
     "testImagePath": "Images\\stambul.png"
   }
 }
