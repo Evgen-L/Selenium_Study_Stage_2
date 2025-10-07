@@ -2,5 +2,6 @@ namespace YandexApiTestProject.Core.Models;
 
 public class Config
 {
-    public SessionSettings SessionSettings { get; set; }
+    public required SessionSettings SessionSettings { get; set; }
+    public required TestDataPath TestDataPath { get; set; }
 }
