@@ -8,6 +8,10 @@
     "token": <type_your_token>
   },
   "ResourcesData": {
-    "testImagePath": "Images\\stambul.png"
+    "testImagePath": "Images\\stambul.png",
+    "testTxtUploadPath": "/{0}",
+    "testTxtFileName": "test.txt",
+    "textLength": 10,
+    "overwriteTestTxt": true
   }
 }

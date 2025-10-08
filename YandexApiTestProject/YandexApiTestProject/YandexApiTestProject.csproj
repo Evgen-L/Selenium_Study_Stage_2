@@ -24,7 +24,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="ProjectYandexApi\Pages\" />
       <Folder Include="ProjectYandexApi\Tests\" />
       <Folder Include="Resources\Images\" />
     </ItemGroup>

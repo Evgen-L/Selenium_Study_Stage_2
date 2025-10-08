@@ -34,11 +34,11 @@ public class YandexDiskApiClient : BaseApiClient
         token = testData.AppData.Token;
     }
 
-    public RestResponse<UploadUrlResponse> GetUploadUrl(string filePath, bool overwrite = true)
+    public RestResponse<UploadUrlResponse> GetUploadUrl(string filePath, bool? overwrite = true)
     {
         var request = new RestRequest(EndPointsUtility.ConstructEndpoint(Resources, Upload));
         request.AddQueryParameter(PathParam, filePath);
-        request.AddQueryParameter(OverwriteParam, overwrite.ToString());
+        request.AddQueryParameter(OverwriteParam, overwrite?.ToString() ?? true.ToString());
         request.AddHeader(AuthorizationHeader, $"{OAuthPrefix} {token}");
         
         return Execute<UploadUrlResponse>(request);
