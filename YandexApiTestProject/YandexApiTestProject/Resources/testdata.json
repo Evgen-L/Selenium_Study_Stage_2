@@ -6,7 +6,7 @@
     "token": <type_your_token>
   },
   "ResourcesData": {
-    "testImagePath": "Images\\stambul.png",
+    "testImagePath": "Images\\stambul.jpg",
     "testTxtUploadPath": "/{0}",
     "testTxtFileName": "test.txt",
     "newFileExtension": ".jpg",
