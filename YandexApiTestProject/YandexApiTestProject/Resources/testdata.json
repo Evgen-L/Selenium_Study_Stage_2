@@ -3,8 +3,6 @@
     "login": <type_your_login>
   },
   "AppData": {
-    "clientId": <type_your_client_id>,
-    "clientSecret": <type_your_client_secret>,
     "token": <type_your_token>
   },
   "ResourcesData": {
