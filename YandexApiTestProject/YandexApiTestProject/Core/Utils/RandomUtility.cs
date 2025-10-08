@@ -19,17 +19,4 @@ public static class RandomUtility
 
         return result;
     }
-
-    public static int Next(int min, int max)
-    {
-        var result = random.Next(min, max);
-        Logger.Instance.Debug($"[{nameof(RandomUtility)}] Generate number: min value: {min} max value: {max} result: {result}");
-
-        return result;
-    }
-    
-    public static int Next(int length)
-    {
-        return Next(0, length);
-    }
 }

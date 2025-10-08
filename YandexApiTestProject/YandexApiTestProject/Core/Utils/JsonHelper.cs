@@ -15,7 +15,6 @@ public static class JsonHelper
     {
         var json = File.ReadAllText(path);
 
-        return JsonSerializer.Deserialize<T>(json, options) 
-               ?? throw new InvalidOperationException($"Failed to deserialize JSON file: {path}");
+        return JsonSerializer.Deserialize<T>(json, options) ?? throw new InvalidOperationException($"Failed to deserialize JSON file: {path}");
     }
 }

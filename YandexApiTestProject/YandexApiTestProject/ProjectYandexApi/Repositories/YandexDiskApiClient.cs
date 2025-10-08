@@ -11,19 +11,19 @@ public class YandexDiskApiClient : BaseApiClient
 {
     private readonly string token;
     
-    // Endpoints
     private const string Resources = "resources";
     private const string Trash = "trash";
     private const string Upload = "upload";
     private const string Download = "download";
     private const string Restore = "restore";
+    private const string Move = "move";
     
-    // Parameters
     private const string PathParam = "path";
     private const string OverwriteParam = "overwrite";
     private const string NameParam = "name";
+    private const string FromParam = "from";
+    private const string PermanentlyParam = "permanently";
     
-    // Headers
     private const string AuthorizationHeader = "Authorization";
     private const string ContentTypeHeader = "Content-Type";
     private const string OAuthPrefix = "OAuth";
@@ -56,9 +56,9 @@ public class YandexDiskApiClient : BaseApiClient
 
     public RestResponse DeleteFile(string path, bool permanently = false)
     {
-        var endpoint = permanently ? Resources : EndPointsUtility.ConstructEndpoint(Trash, Resources);
-        var request = new RestRequest(endpoint, Method.Delete);
+        var request = new RestRequest(Resources, Method.Delete);
         request.AddQueryParameter(PathParam, path);
+        request.AddQueryParameter(PermanentlyParam, permanently);
         request.AddHeader(AuthorizationHeader, $"{OAuthPrefix} {token}");
         
         return Execute<dynamic>(request);
@@ -74,27 +74,41 @@ public class YandexDiskApiClient : BaseApiClient
         
         return Execute<dynamic>(request);
     }
-
-    public RestResponse<FileInfoResponse> GetFileInfo(string path)
+    
+    public RestResponse<TrashItemsInfoResponse> GetTrashItemsInfo()
     {
-        var request = new RestRequest(Resources);
-        request.AddQueryParameter(PathParam, path);
+        var request = new RestRequest(EndPointsUtility.ConstructEndpoint(Trash, Resources));
         request.AddHeader(AuthorizationHeader, $"{OAuthPrefix} {token}");
-        
-        return Execute<FileInfoResponse>(request);
+        return Execute<TrashItemsInfoResponse>(request);
     }
 
-    public RestResponse DownloadFile(string filePath)
+    public RestResponse<DownloadUrlResponse> GetDownloadUrl(string filePath)
     {
-        var downloadRequest = new RestRequest(EndPointsUtility.ConstructEndpoint(Resources, Download));
-        downloadRequest.AddQueryParameter(PathParam, filePath);
-        downloadRequest.AddHeader(AuthorizationHeader, $"{OAuthPrefix} {token}");
-        var downloadUrlResponse = Execute<DownloadUrlResponse>(downloadRequest);
+        var request = new RestRequest(EndPointsUtility.ConstructEndpoint(Resources, Download));
+        request.AddQueryParameter(PathParam, filePath);
+        request.AddHeader(AuthorizationHeader, $"{OAuthPrefix} {token}");
         
-        if (!downloadUrlResponse.IsSuccessful)
-            return downloadUrlResponse;
+        return Execute<DownloadUrlResponse>(request);
+    }
 
+    public RestResponse DownloadFile(string downloadUrl)
+    {
         var client = new RestClient();
-        return client.Execute(new RestRequest(downloadUrlResponse.Data.Href));
+        return client.Execute(new RestRequest(downloadUrl));
+    }
+    
+    public RestResponse ChangeFileExtension(string filePath, string newExtension, bool overwrite = true)
+    {
+        var newFilePath = Path.ChangeExtension(filePath, newExtension);
+        
+        var request = new RestRequest(EndPointsUtility.ConstructEndpoint(Resources, Move), Method.Post);
+        request.AddQueryParameter(FromParam, filePath);
+        request.AddQueryParameter(PathParam, newFilePath);
+        request.AddQueryParameter(OverwriteParam, overwrite.ToString().ToLower());
+        request.AddHeader(AuthorizationHeader, $"{OAuthPrefix} {token}");
+
+        var response = Execute<dynamic>(request);
+        
+        return response;
     }
 }

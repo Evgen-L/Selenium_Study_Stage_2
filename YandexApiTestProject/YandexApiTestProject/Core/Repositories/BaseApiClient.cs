@@ -19,18 +19,4 @@ public abstract class BaseApiClient
         Logger.Instance.Debug($"[{GetType().Name} REQUEST] {request.Method} {request.Resource}");
         return client.Execute<T>(request);
     }
-
-    protected RestResponse<T> Execute<T>(string resourceEndPoint, Method method, object body = null)
-    {
-        Logger.Instance.Debug($"[{GetType().Name} REQUEST] {method} {resourceEndPoint} {body}");
-        var request = new RestRequest(resourceEndPoint, method);
-
-        if (body != null)
-        {
-            request.AddJsonBody(body);
-        }
-
-        var response = client.Execute<T>(request);
-        return response;
-    }
 }
