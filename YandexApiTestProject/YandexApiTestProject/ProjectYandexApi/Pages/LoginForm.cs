@@ -1,3 +1,4 @@
+using Aquality.Selenium.Core.Logging;
 using Aquality.Selenium.Elements.Interfaces;
 using Aquality.Selenium.Forms;
 using OpenQA.Selenium;
@@ -21,6 +22,7 @@ public class LoginForm : Form
 
     public void ClickLogin()
     {
+        Logger.Instance.Info("Please complete 2-factor authentication manually for further automated testing");
         loginButton.Click();
     }
 }
