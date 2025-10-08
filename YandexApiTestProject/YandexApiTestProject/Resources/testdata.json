@@ -9,7 +9,10 @@
     "testImagePath": "Images\\stambul.png",
     "testTxtUploadPath": "/{0}",
     "testTxtFileName": "test.txt",
-    "textLength": 10,
-    "overwriteTestTxt": true
+    "newFileExtension": ".jpg",
+    "diskCore": "disk:/",
+    "trashCore": "trash:/",
+    "imageContentType": "image/jpeg",
+    "textLength": 10
   }
 }
