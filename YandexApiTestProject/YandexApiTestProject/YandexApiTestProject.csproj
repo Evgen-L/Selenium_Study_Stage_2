@@ -23,8 +23,4 @@
         <Using Include="NUnit.Framework"/>
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="ProjectYandexApi\Tests\" />
-    </ItemGroup>
-
 </Project>
