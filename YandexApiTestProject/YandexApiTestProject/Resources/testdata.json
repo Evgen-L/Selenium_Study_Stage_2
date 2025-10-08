@@ -1,7 +1,6 @@
 {
   "UserData": {
-    "login": <type_your_login>,
-    "password": <type_your_password>
+    "login": <type_your_login>
   },
   "AppData": {
     "clientId": <type_your_client_id>,
