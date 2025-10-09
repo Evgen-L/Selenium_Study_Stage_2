@@ -25,7 +25,7 @@ public class YandexDiskApiClient : BaseApiClient
         var request = new RestRequest(EndPointsUtility.ConstructEndpoint(YandexDiskApiHttpConsts.Resources, YandexDiskApiHttpConsts.Upload));
         request.AddQueryParameter(YandexDiskApiHttpConsts.PathParam, filePath);
         request.AddQueryParameter(YandexDiskApiHttpConsts.OverwriteParam, overwrite?.ToString() ?? true.ToString());
-        request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
+        AddAuthHeaderToRequest(request);
         
         return Execute<UploadUrlResponse>(request);
     }
@@ -44,7 +44,7 @@ public class YandexDiskApiClient : BaseApiClient
         var request = new RestRequest(YandexDiskApiHttpConsts.Resources, Method.Delete);
         request.AddQueryParameter(YandexDiskApiHttpConsts.PathParam, path);
         request.AddQueryParameter(YandexDiskApiHttpConsts.PermanentlyParam, permanently);
-        request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
+        AddAuthHeaderToRequest(request);
         
         return Execute(request);
     }
@@ -55,7 +55,7 @@ public class YandexDiskApiClient : BaseApiClient
         request.AddQueryParameter(YandexDiskApiHttpConsts.PathParam, path);
         request.AddQueryParameter(YandexDiskApiHttpConsts.NameParam, newName);
         request.AddQueryParameter(YandexDiskApiHttpConsts.OverwriteParam, overwrite.ToString());
-        request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
+        AddAuthHeaderToRequest(request);
         
         return Execute(request);
     }
@@ -63,7 +63,7 @@ public class YandexDiskApiClient : BaseApiClient
     public RestResponse<TrashItemsInfoResponse> GetTrashItemsInfo()
     {
         var request = new RestRequest(EndPointsUtility.ConstructEndpoint(YandexDiskApiHttpConsts.Trash, YandexDiskApiHttpConsts.Resources));
-        request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
+        AddAuthHeaderToRequest(request);
         
         return Execute<TrashItemsInfoResponse>(request);
     }
@@ -72,7 +72,7 @@ public class YandexDiskApiClient : BaseApiClient
     {
         var request = new RestRequest(EndPointsUtility.ConstructEndpoint(YandexDiskApiHttpConsts.Resources, YandexDiskApiHttpConsts.Download));
         request.AddQueryParameter(YandexDiskApiHttpConsts.PathParam, filePath);
-        request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
+        AddAuthHeaderToRequest(request);
         
         return Execute<DownloadUrlResponse>(request);
     }
@@ -90,8 +90,13 @@ public class YandexDiskApiClient : BaseApiClient
         request.AddQueryParameter(YandexDiskApiHttpConsts.FromParam, filePath);
         request.AddQueryParameter(YandexDiskApiHttpConsts.PathParam, newFilePath);
         request.AddQueryParameter(YandexDiskApiHttpConsts.OverwriteParam, overwrite.ToString().ToLower());
-        request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
+        AddAuthHeaderToRequest(request);
         
         return Execute(request);
+    }
+
+    private void AddAuthHeaderToRequest(RestRequest request)
+    {
+        request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
     }
 }
