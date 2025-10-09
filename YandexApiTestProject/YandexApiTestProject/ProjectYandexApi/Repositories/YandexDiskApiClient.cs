@@ -32,12 +32,11 @@ public class YandexDiskApiClient : BaseApiClient
 
     public RestResponse UploadFile(string uploadUrl, byte[] fileContent, string contentType)
     {
-        var client = new RestClient();
         var request = new RestRequest(uploadUrl, Method.Put);
         request.AddHeader(HttpConstants.ContentTypeHeader, contentType);
         request.AddParameter(contentType, fileContent, ParameterType.RequestBody);
         
-        return client.Execute(request);
+        return Execute(request);
     }
 
     public RestResponse DeleteFile(string path, bool permanently = false)
@@ -47,7 +46,7 @@ public class YandexDiskApiClient : BaseApiClient
         request.AddQueryParameter(YandexDiskApiHttpConsts.PermanentlyParam, permanently);
         request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
         
-        return Execute<dynamic>(request);
+        return Execute(request);
     }
 
     public RestResponse RestoreFile(string path, string newName, bool overwrite = false)
@@ -58,13 +57,14 @@ public class YandexDiskApiClient : BaseApiClient
         request.AddQueryParameter(YandexDiskApiHttpConsts.OverwriteParam, overwrite.ToString());
         request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
         
-        return Execute<object>(request);
+        return Execute(request);
     }
     
     public RestResponse<TrashItemsInfoResponse> GetTrashItemsInfo()
     {
         var request = new RestRequest(EndPointsUtility.ConstructEndpoint(YandexDiskApiHttpConsts.Trash, YandexDiskApiHttpConsts.Resources));
         request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
+        
         return Execute<TrashItemsInfoResponse>(request);
     }
 
@@ -79,8 +79,7 @@ public class YandexDiskApiClient : BaseApiClient
 
     public RestResponse DownloadFile(string downloadUrl)
     {
-        var client = new RestClient();
-        return client.Execute(new RestRequest(downloadUrl));
+        return Execute(new RestRequest(downloadUrl));
     }
     
     public RestResponse ChangeFileExtension(string filePath, string newExtension, bool overwrite = true)
@@ -92,9 +91,7 @@ public class YandexDiskApiClient : BaseApiClient
         request.AddQueryParameter(YandexDiskApiHttpConsts.PathParam, newFilePath);
         request.AddQueryParameter(YandexDiskApiHttpConsts.OverwriteParam, overwrite.ToString().ToLower());
         request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{HttpConstants.OAuthPrefix} {token}");
-
-        var response = Execute<dynamic>(request);
         
-        return response;
+        return Execute(request);
     }
 }

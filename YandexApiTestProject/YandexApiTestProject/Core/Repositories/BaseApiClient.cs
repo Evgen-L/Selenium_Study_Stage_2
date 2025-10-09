@@ -19,4 +19,10 @@ public abstract class BaseApiClient
         Logger.Instance.Debug($"[{GetType().Name} REQUEST] {request.Method} {request.Resource}");
         return client.Execute<T>(request);
     }
+    
+    protected RestResponse Execute(RestRequest request)
+    {
+        Logger.Instance.Debug($"[{GetType().Name} REQUEST] {request.Method} {request.Resource}");
+        return client.Execute(request);
+    }
 }
