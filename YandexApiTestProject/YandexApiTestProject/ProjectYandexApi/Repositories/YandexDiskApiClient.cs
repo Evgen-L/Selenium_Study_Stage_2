@@ -72,7 +72,7 @@ public class YandexDiskApiClient : BaseApiClient
         request.AddQueryParameter(OverwriteParam, overwrite.ToString());
         request.AddHeader(HttpRequestHeader.Authorization.ToString(), $"{OAuthPrefix} {token}");
         
-        return Execute<dynamic>(request);
+        return Execute<object>(request);
     }
     
     public RestResponse<TrashItemsInfoResponse> GetTrashItemsInfo()
