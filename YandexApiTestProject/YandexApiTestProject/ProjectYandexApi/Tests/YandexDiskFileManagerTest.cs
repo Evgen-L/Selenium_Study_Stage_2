@@ -130,7 +130,7 @@ public class YandexDiskFileManagerTest : BaseTest
         Assert.That(fileInTrash.OriginPath, Is.EqualTo($"{resourceData.DiskCore}{newFileName}"), "Origin path doesn't match");
         
         Logger.Instance.Info("Step 12: Restore file from trash via API");
-        var trashFilePath = fileInTrash.Path.Replace(resourceData.TrashCore, "");
+        var trashFilePath = fileInTrash.Path.Replace(resourceData.TrashCore, string.Empty);
         var restoreResponse = yandexDiskClient.RestoreFile(trashFilePath, newFileName, true);
         Assert.That(restoreResponse.StatusCode, Is.EqualTo(HttpStatusCode.Created), "Restore from trash failed");
 
