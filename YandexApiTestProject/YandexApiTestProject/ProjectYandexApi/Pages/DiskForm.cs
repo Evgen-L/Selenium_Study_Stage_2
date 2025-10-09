@@ -17,7 +17,22 @@ public class DiskForm : Form
         name: "Disk Home Form"
     ) { }
     
-    public ILabel GetFileElement(string fileName)
+    public string GetFileElementDisplayName(string fileName)
+    {
+        return GetFileElement(fileName).GetText();
+    }
+
+    public bool WaitForFileElementDisplay(string fileName)
+    {
+        return AqualityServices.ConditionalWait.WaitFor(() => GetFileElement(fileName).State.IsDisplayed);
+    }
+    
+    public bool WaitForFileElementDisappear(string fileName)
+    {
+        return AqualityServices.ConditionalWait.WaitFor(() => !WaitForFileElementDisplay(fileName));
+    }
+
+    private ILabel GetFileElement(string fileName)
     {
         var fileLocator = By.XPath(string.Format(FindFileLocator, fileName));
         return ElementFactory.GetLabel(fileLocator, $"File {fileName}");

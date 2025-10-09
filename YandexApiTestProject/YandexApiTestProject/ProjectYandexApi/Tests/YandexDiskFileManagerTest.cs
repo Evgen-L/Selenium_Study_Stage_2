@@ -52,7 +52,7 @@ public class YandexDiskFileManagerTest : BaseTest
         Assert.That(uploadTxtResponse.StatusCode, Is.EqualTo(HttpStatusCode.Created), "Upload text file did not response");
 
         Logger.Instance.Info("Step 4: Check txt file created in yandex disk with correct name");
-        Assert.That(diskForm.GetFileElement(resourceData.TestTxtFileName).GetText(), Is.EqualTo(resourceData.TestTxtFileName), "File name doesn't match");
+        Assert.That(diskForm.GetFileElementDisplayName(resourceData.TestTxtFileName), Is.EqualTo(resourceData.TestTxtFileName), "File name doesn't match");
 
         Logger.Instance.Info("Step 5: Open txt file in new tab and check content is correct");
         diskForm.OpenFile(resourceData.TestTxtFileName);
@@ -76,8 +76,8 @@ public class YandexDiskFileManagerTest : BaseTest
         var newFileName = Path.ChangeExtension(resourceData.TestTxtFileName, resourceData.NewFileExtension);
         Assert.Multiple(() =>
         {
-            Assert.That(diskForm.GetFileElement(newFileName).State.WaitForDisplayed(), Is.True, "file not found after extension change");
-            Assert.That(diskForm.GetFileElement(resourceData.TestTxtFileName).State.WaitForNotDisplayed(), Is.True, "old file still exists after extension change");
+            Assert.That(diskForm.WaitForFileElementDisplay(newFileName), Is.True, "file not found after extension change");
+            Assert.That(diskForm.WaitForFileElementDisappear(resourceData.TestTxtFileName), Is.True, "old file still exists after extension change");
             Assert.That(diskForm.GetFileExtension(newFileName), Is.EqualTo(resourceData.NewFileExtension), "File extension doesn't match");
         });
 
@@ -135,7 +135,7 @@ public class YandexDiskFileManagerTest : BaseTest
         Assert.That(restoreResponse.StatusCode, Is.EqualTo(HttpStatusCode.Created), "Restore from trash failed");
 
         Logger.Instance.Info("Step 13: Check file is restored in UI");
-        Assert.That(diskForm.GetFileElement(newFileName).State.WaitForDisplayed(), Is.True, "File not restored to disk");
+        Assert.That(diskForm.WaitForFileElementDisplay(newFileName), Is.True, "File not restored to disk");
 
         Logger.Instance.Info("Step 14: Delete file permanently via API");
         var deletePermanentResponse = yandexDiskClient.DeleteFile(newFilePath, true);
@@ -143,6 +143,6 @@ public class YandexDiskFileManagerTest : BaseTest
 
         Logger.Instance.Info("Step 15: Сheck file is gone from UI");
         AqualityServices.Browser.Refresh();
-        Assert.That(diskForm.GetFileElement(newFileName).State.WaitForNotDisplayed(), Is.True, "File still visible after permanent delete");
+        Assert.That(diskForm.WaitForFileElementDisappear(newFileName), Is.True, "File still visible after permanent delete");
     }
 }
