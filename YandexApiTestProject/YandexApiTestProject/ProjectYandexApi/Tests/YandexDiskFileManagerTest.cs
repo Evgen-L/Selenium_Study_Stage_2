@@ -31,15 +31,15 @@ public class YandexDiskFileManagerTest : BaseTest
         var resourceData = testData.ResourcesData;
 
         Logger.Instance.Info("Step 1: Open Home Page");
-        Assert.That(homeForm.State.WaitForDisplayed(), Is.True, "Home form did not load");
+        Assert.That(homeForm.State.WaitForDisplayed(), Is.True, $"{homeForm.Name} did not load");
 
         Logger.Instance.Info("Step 2: Authorization");
         homeForm.ClickLogin();
-        Assert.That(loginPage.State.WaitForDisplayed(), Is.True, "Login page did not load");
+        Assert.That(loginPage.State.WaitForDisplayed(), Is.True, $"{loginPage.Name} did not load");
 
         loginPage.EnterLogin(testData.UserData.Login);
         loginPage.ClickLogin();
-        Assert.That(diskForm.State.WaitForDisplayed(), Is.True, "Disk form did not load");
+        Assert.That(diskForm.State.WaitForDisplayed(), Is.True, $"{diskForm.Name} did not load");
 
         Logger.Instance.Info("Step 3: Creating random txt file with api request");
         var filePath = string.Format(resourceData.TestTxtUploadPath, resourceData.TestTxtFileName);
@@ -59,14 +59,13 @@ public class YandexDiskFileManagerTest : BaseTest
         AqualityServices.Browser.Tabs().SwitchToLast();
         Assert.Multiple(() =>
         {
-            Assert.That(textFileViewForm.State.WaitForDisplayed(), Is.True, "Text file view did not load");
-            Assert.That(textFileViewForm.GetFileContent(), Is.EqualTo(txtFileContent),
-                "Created text file content doesn't match");
+            Assert.That(textFileViewForm.State.WaitForDisplayed(), Is.True, $"{textFileViewForm.Name} did not load");
+            Assert.That(textFileViewForm.GetFileContent(), Is.EqualTo(txtFileContent), "Created text file content doesn't match");
         });
 
         AqualityServices.Browser.Tabs().Close();
         AqualityServices.Browser.Tabs().SwitchToLast();
-        Assert.That(diskForm.State.WaitForDisplayed(), Is.True, "Disk form did not load");
+        Assert.That(diskForm.State.WaitForDisplayed(), Is.True, $"{diskForm.Name} did not load");
 
         Logger.Instance.Info($"Step 6: Change .txt extension to {resourceData.NewFileExtension}");
         var changeExtensionResponse = yandexDiskClient.ChangeFileExtension(filePath, resourceData.NewFileExtension);
@@ -89,11 +88,11 @@ public class YandexDiskFileManagerTest : BaseTest
         Assert.That(uploadImageResult.StatusCode, Is.EqualTo(HttpStatusCode.Created), "Image upload failed");
 
         AqualityServices.Browser.Refresh();
-        Assert.That(diskForm.State.WaitForDisplayed(), Is.True, "Disk form did not load after refresh");
+        Assert.That(diskForm.State.WaitForDisplayed(), Is.True, $"{diskForm.Name} did not load after refresh");
 
         Logger.Instance.Info("Step 9: Open and verify image");
         diskForm.OpenFile(newFileName);
-        Assert.That(imageViewModal.State.WaitForDisplayed(), Is.True, "Image modal not opened");
+        Assert.That(imageViewModal.State.WaitForDisplayed(), Is.True, $"{imageViewModal.Name} not opened");
 
         var downloadLinkResponse = yandexDiskClient.GetDownloadUrl(newFilePath);
         Assert.That(downloadLinkResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Download url did not response");
@@ -105,11 +104,11 @@ public class YandexDiskFileManagerTest : BaseTest
         Assert.That(downloadedBytes.SequenceEqual(originalBytes), Is.True, "Downloaded image content doesn't match original");
 
         imageViewModal.Close();
-        Assert.That(imageViewModal.State.WaitForNotDisplayed(), Is.True, "Image modal not closed");
+        Assert.That(imageViewModal.State.WaitForNotDisplayed(), Is.True, $"{imageViewModal.Name} not closed");
 
         Logger.Instance.Info("Step 10: Drag file to trash");
         diskForm.DragFileToTrash(newFileName);
-        Assert.That(deleteModalForm.State.WaitForDisplayed(), Is.True, "Delete file modal did not load");
+        Assert.That(deleteModalForm.State.WaitForDisplayed(), Is.True, $"{deleteModalForm.Name} did not load");
 
         deleteModalForm.SubmitDelete();
 
