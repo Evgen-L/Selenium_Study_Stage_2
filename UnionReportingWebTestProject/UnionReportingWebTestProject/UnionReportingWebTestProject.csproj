@@ -23,4 +23,18 @@
         <Using Include="NUnit.Framework"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="Core\Data\" />
+      <Folder Include="Core\Models\" />
+      <Folder Include="Core\Repositories\" />
+      <Folder Include="Core\Tests\" />
+      <Folder Include="Core\Utils\" />
+      <Folder Include="ProjectUnionReportingWeb\Data\" />
+      <Folder Include="ProjectUnionReportingWeb\Models\TestData\" />
+      <Folder Include="ProjectUnionReportingWeb\Pages\" />
+      <Folder Include="ProjectUnionReportingWeb\Repositories\" />
+      <Folder Include="ProjectUnionReportingWeb\Tests\" />
+      <Folder Include="Resources\" />
+    </ItemGroup>
+
 </Project>
