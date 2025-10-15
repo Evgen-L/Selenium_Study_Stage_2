@@ -29,7 +29,6 @@
       <Folder Include="ProjectUnionReportingWeb\Data\" />
       <Folder Include="ProjectUnionReportingWeb\Models\TestData\" />
       <Folder Include="ProjectUnionReportingWeb\Pages\" />
-      <Folder Include="ProjectUnionReportingWeb\Repositories\" />
       <Folder Include="ProjectUnionReportingWeb\Tests\" />
     </ItemGroup>
 
