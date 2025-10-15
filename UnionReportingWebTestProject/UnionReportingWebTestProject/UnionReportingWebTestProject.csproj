@@ -33,7 +33,6 @@
       <Folder Include="ProjectUnionReportingWeb\Pages\" />
       <Folder Include="ProjectUnionReportingWeb\Repositories\" />
       <Folder Include="ProjectUnionReportingWeb\Tests\" />
-      <Folder Include="Resources\" />
     </ItemGroup>
 
 </Project>

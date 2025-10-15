@@ -1,0 +1,6 @@
+{
+  "SessionSettings": {
+    "HomeUrl": "http://localhost:8080/web/",
+    "RequestUrl": "http://localhost:8080/api/"
+  }
+}
