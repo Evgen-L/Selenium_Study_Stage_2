@@ -28,7 +28,6 @@
       <Folder Include="Core\Models\" />
       <Folder Include="Core\Repositories\" />
       <Folder Include="Core\Tests\" />
-      <Folder Include="Core\Utils\" />
       <Folder Include="ProjectUnionReportingWeb\Data\" />
       <Folder Include="ProjectUnionReportingWeb\Models\TestData\" />
       <Folder Include="ProjectUnionReportingWeb\Pages\" />
