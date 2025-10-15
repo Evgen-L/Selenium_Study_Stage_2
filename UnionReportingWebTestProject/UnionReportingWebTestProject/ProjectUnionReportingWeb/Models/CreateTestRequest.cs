@@ -1,3 +1,5 @@
+namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Models;
+
 public class CreateTestRequest
 {
     public required string Sid { get; set; }
