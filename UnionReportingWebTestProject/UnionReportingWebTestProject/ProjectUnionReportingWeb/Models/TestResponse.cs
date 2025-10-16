@@ -2,10 +2,10 @@ namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Models;
 
 public class TestResponse
 {
-    public string Duration { get; set; }
-    public string Method { get; set; }
-    public string Name { get; set; }
-    public string StartTime { get; set; }
-    public string EndTime { get; set; }
-    public string Status { get; set; }
+    public required string Duration { get; set; }
+    public required string Method { get; set; }
+    public required string Name { get; set; }
+    public required string StartTime { get; set; }
+    public required string EndTime { get; set; }
+    public required string Status { get; set; }
 }

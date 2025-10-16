@@ -62,13 +62,20 @@ public class UnionReportingApiClient : BaseApiClient
     {
         var request = new RestRequest(EndPointsUtility.ConstructEndpoint(Test, Put), Method.Post);
 
-        request.AddParameter(SidParam, createTest.Sid);
+        request.AddParameter(SidParam, createTest.SID);
         request.AddParameter(ProjectnameParam, createTest.ProjectName);
         request.AddParameter(TestNameParam, createTest.TestName);
         request.AddParameter(MethodNameParam, createTest.MethodName);
         request.AddParameter(EnvParam, createTest.Environment);
-        request.AddParameter(StartTimeParam, createTest.StartTime);
-        request.AddParameter(BrowserParam, createTest.Browser);
+        if (createTest.StartTime is not null)
+        {
+            request.AddParameter(StartTimeParam, createTest.StartTime);
+        }
+
+        if (createTest.Browser is not null)
+        {
+            request.AddParameter(BrowserParam, createTest.Browser);
+        }
 
         return Execute<int>(request);
     }
@@ -81,7 +88,9 @@ public class UnionReportingApiClient : BaseApiClient
         request.AddParameter(StatusParam, updateRequest.Status);
 
         if (!string.IsNullOrEmpty(updateRequest.EndTime))
+        {
             request.AddParameter(EndTimeParam, updateRequest.EndTime);
+        }
 
         return Execute(request);
     }
