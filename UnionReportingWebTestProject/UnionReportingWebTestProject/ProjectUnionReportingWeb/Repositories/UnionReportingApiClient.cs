@@ -111,8 +111,14 @@ public class UnionReportingApiClient : BaseApiClient
         var request = new RestRequest(EndPointsUtility.ConstructEndpoint(Test, Put, Attachment), Method.Post);
 
         request.AddParameter(TestIdParam, attachmentRequest.TestId);
-        request.AddParameter(ContentParam, Convert.ToBase64String(attachmentRequest.Content));
-        request.AddParameter(ContentTypeParam, attachmentRequest.ContentType);
+
+        var body = new
+        {
+            content = Convert.ToBase64String(attachmentRequest.Content),
+            contentType = attachmentRequest.ContentType
+        };
+
+        request.AddJsonBody(body);
 
         return Execute(request);
     }
