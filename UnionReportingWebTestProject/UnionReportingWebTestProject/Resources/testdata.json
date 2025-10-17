@@ -1,0 +1,14 @@
+{
+  "CredentionalsData": {
+    "login": "<type_your_login>",
+    "password": "<type_your_login>"
+  },
+  "ProjectData": {
+    "name": "Nexage",
+    "id": 1
+  },
+  "TestRecordData": {
+    "timeRecordFormat": "yyyy-MM-dd HH:mm:ss.fff"
+  },
+  "VariantNumber": 2
+}
