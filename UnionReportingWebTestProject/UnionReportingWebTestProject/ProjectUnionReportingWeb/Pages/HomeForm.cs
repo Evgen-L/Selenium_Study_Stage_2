@@ -15,7 +15,7 @@ public class HomeForm : Form
     private readonly ILabel footerLabel = ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'footer-text')]"), "Footer");
 
     private const string FooterTextPattern = @"(\D*)(\d*)";
-    private const int VERSION_INDEX = 2;
+    private const int VersionNumberIndex = 2;
 
     public HomeForm() : base
     (
@@ -39,7 +39,7 @@ public class HomeForm : Form
             throw new FormatException("Footer text does not contain version number");  
         }
         
-        return int.Parse(match.Groups[VERSION_INDEX].Value);
+        return int.Parse(match.Groups[VersionNumberIndex].Value);
     }
 
     public bool WaitForProjectPresent(string projectName)
