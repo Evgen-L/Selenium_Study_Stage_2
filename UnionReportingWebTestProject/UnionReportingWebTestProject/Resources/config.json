@@ -1,6 +1,14 @@
 {
   "SessionSettings": {
-    "HomeUrl": "http://localhost:8080/web/",
-    "RequestUrl": "http://localhost:8080/api/"
+    "HomeUrl": "http://{0}:{1}@localhost:8080/web",
+    "RequestUrl": "http://localhost:8080/api/",
+    "CookiesData": {
+      "TokenKey": "token",
+      "Domain": "localhost",
+      "DomainPath": "/"
+    }
+  },
+  "TestDataPath": {
+    "fileName": "testdata.json"
   }
 }
