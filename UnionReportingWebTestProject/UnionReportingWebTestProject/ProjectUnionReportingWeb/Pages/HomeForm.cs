@@ -8,7 +8,7 @@ namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
 
 public class HomeForm : Form
 {
-    private const string AddProjectButtonLocator = "//button[@data-target='#addProject']";
+    private const string AddProjectButtonLocator = "//*[normalize-space(text())='+Add']";
     private const string ProjectLocator = "//*[@class='list-group-item' and text() = '{0}']";
     private readonly IButton addProjectButton = ElementFactory.GetButton(By.XPath(AddProjectButtonLocator), "Add Project");
     private readonly ILabel footerLabel = ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'footer-text')]"), "Footer");
