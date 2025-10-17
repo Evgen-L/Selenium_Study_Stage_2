@@ -8,7 +8,11 @@
     "id": 1
   },
   "TestRecordData": {
-    "timeRecordFormat": "yyyy-MM-dd HH:mm:ss.fff"
+    "timeRecordFormat": "yyyy-MM-dd HH:mm:ss.fff",
+    "apiTimeRecordFormat": "yyyy/MM/dd HH:mm:ss",
+    "durationFormat": "hh\\:mm\\:ss\\.fff",
+    "sidRecordFormat": "yyyyMMddHHmmss",
+    "imageContentType": "image/png"
   },
   "VariantNumber": 2
 }
