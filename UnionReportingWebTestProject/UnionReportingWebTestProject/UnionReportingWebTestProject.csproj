@@ -26,7 +26,6 @@
     <ItemGroup>
       <Folder Include="Core\Data\" />
       <Folder Include="ProjectUnionReportingWeb\Data\" />
-      <Folder Include="ProjectUnionReportingWeb\Tests\" />
     </ItemGroup>
 
 </Project>
