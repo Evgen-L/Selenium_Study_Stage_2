@@ -34,7 +34,7 @@ public class HomeForm : Form
 
         if (!match.Success)
         {
-            Logger.Error($"[{GetType().Name}] Failed to find portal version during regex match");
+            Logger.Instance.Error($"[{GetType().Name}] Failed to find portal version during regex match");
             throw new FormatException("Footer text does not contain version number");  
         }
         
