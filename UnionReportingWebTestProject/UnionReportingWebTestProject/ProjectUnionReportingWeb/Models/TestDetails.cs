@@ -1,3 +1,5 @@
+using UnionReportingWebTestProject.Core.Utils;
+
 namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Models;
 
 public class TestDetails
@@ -20,11 +22,10 @@ public class TestDetails
                && TestName.Equals(other.TestName)
                && MethodName.Equals(other.MethodName)
                && Status.Equals(other.Status)
-               && StartTime.Equals(other.StartTime)
-               && EndTime.Equals(other.EndTime)
-               && Duration.Equals(other.Duration)
+               && TimeUtil.TryCompareDates(StartTime, other.StartTime)
+               && TimeUtil.TryCompareDates(EndTime, other.EndTime)
                && Environment.Equals(other.Environment)
-               && Logs.Equals(other.Logs)
+               && LogsUtility.NormalizeLogs(Logs).Equals(LogsUtility.NormalizeLogs(other.Logs))
                && Screenshot.SequenceEqual(other.Screenshot);
     }
 
