@@ -7,8 +7,8 @@ namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Repositories;
 
 public class UnionReportingApiClient : BaseApiClient
 {
-    private const string Token = "Token";
-    private const string Get = "Get";
+    private const string Token = "token";
+    private const string Get = "get";
     private const string Put = "put";
     private const string Test = "test";
     private const string Json = "json";
