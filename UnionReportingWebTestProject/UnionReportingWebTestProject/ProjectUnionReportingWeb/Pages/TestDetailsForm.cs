@@ -11,23 +11,22 @@ public class TestDetailsForm : Form
     private readonly ILabel logsLabel = ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'panel-heading') and text()='Logs']/following-sibling::table//tr/td"), "Logs");
     
     private const string TestAttributeLocator = "//*[@class='list-group-item-heading' and text()='{0}']/following-sibling::*[@class='list-group-item-text']";
+    private const string TimeItemsLocator = "//*[@class='list-group-item-heading' and text()='Time info']/following-sibling::*[@class='list-group-item-text']";
 
     private const string ProjectNameAttribute = "Project name";
     private const string TestNameAttribute = "Test name";
     private const string TestMethodNameAttribute = "Test method name";
     private const string StatusAttribute = "Status";
-    private const string TimeInfoAttribute = "Time info";
     private const string EnvironmentAttribute = "Environment";
-
+    
     private const string StartTimePrefix = "Start time";
     private const string EndTimePrefix = "End time";
-    private const string DurationPrefix = "Duration";
+    private const string DurationPrefix = "Duration (H:m:s.S)";
 
     private const string SrcAttribute = "src";
     private const string DataImagePrefix = "data:image";
     private const string CommaSeparator = ",";
     private const int Base64DataIndex = 1;
-
 
     public TestDetailsForm() : base
     (
@@ -78,17 +77,17 @@ public class TestDetailsForm : Form
 
     private string GetTimeInfo(string timePrefix)
     {
-        var timeText = GetAttributeValue(TimeInfoAttribute);
-        var lines = timeText.Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries);
-
-        foreach (var line in lines)
+        var timeElements = ElementFactory.FindElements<ILabel>(By.XPath(TimeItemsLocator), "Time Info Items");
+    
+        foreach (var timeElement in timeElements)
         {
+            var line = timeElement.Text;
             if (line.Contains(timePrefix))
             {
                 return line.Replace($"{timePrefix}:", string.Empty).Trim();
             }
         }
-
+    
         return string.Empty;
     }
 }
