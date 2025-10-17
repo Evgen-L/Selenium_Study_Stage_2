@@ -14,7 +14,7 @@ public class HomeForm : Form
     private readonly ILabel footerLabel = ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'footer-text')]"), "Footer");
 
     private const string FooterTextPattern = @"(\D*)(\d*)";
-    private const int VERSION_INDEX = 1;
+    private const int VERSION_INDEX = 2;
 
     public HomeForm() : base
     (
