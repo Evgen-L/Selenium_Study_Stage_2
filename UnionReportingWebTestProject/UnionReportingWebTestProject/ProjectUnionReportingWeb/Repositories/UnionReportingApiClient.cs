@@ -30,16 +30,14 @@ public class UnionReportingApiClient : BaseApiClient
     private const string EndTimeParam = "endTime";
     private const string ContentParam = "content";
     private const string IsExceptionParam = "isException";
-    private const string ContentTypeParam = "contentType";
 
-
-    public RestResponse<TokenResponse> GenerateVariantToken(int variant)
+    public RestResponse<string> GenerateVariantToken(int variant)
     {
         var request = new RestRequest(EndPointsUtility.ConstructEndpoint(Token, Get), Method.Post);
 
         request.AddParameter(VariantParam, variant);
 
-        return Execute<TokenResponse>(request);
+        return Execute<string>(request);
     }
 
     public RestResponse<List<TestResponse>> GetProjectTests(int projectId)
