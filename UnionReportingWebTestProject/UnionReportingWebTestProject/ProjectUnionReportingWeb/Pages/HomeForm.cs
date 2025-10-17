@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using Aquality.Selenium.Browsers;
 using Aquality.Selenium.Core.Logging;
 using Aquality.Selenium.Elements.Interfaces;
 using Aquality.Selenium.Forms;
@@ -41,10 +42,30 @@ public class HomeForm : Form
         return int.Parse(match.Groups[VERSION_INDEX].Value);
     }
 
+    public bool WaitForProjectPresent(string projectName)
+    {
+        return AqualityServices.ConditionalWait.WaitFor(_ =>
+        {
+            try
+            {
+                return GetProjectLink(projectName);
+            }
+            catch (NoSuchElementException)
+            {
+                return null;
+            }
+        }) != null;
+    }
+    
     public void ClickProject(string projectName)
     {
-        var projectLocator = string.Format(ProjectLocator, projectName);
-        var projectLink = ElementFactory.GetLink(By.XPath(projectLocator), projectName);
+        var projectLink = GetProjectLink(projectName);
         projectLink.Click();
+    }
+
+    private ILink GetProjectLink(string projectName)
+    {
+        var projectLocator = string.Format(ProjectLocator, projectName);
+        return ElementFactory.GetLink(By.XPath(projectLocator), projectName);
     }
 }
