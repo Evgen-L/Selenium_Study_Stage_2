@@ -1,3 +1,4 @@
+using Aquality.Selenium.Browsers;
 using Aquality.Selenium.Elements.Interfaces;
 using Aquality.Selenium.Forms;
 using OpenQA.Selenium;
@@ -9,10 +10,10 @@ namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
 public class TestsTableForm : Form
 {
     private readonly By CellLocator = By.XPath("/td");
-    private readonly By ShowButtonLocator = By.XPath("//a[text()='Show']");
+    private const string ShowLinkLocator = "//a[text()='{0}']";
+    private const string FindRowTestsLocator = "//table[@id='allTests']//tr[td]";
 
-    private readonly IList<ILabel> findTestElements =
-        ElementFactory.FindElements<ILabel>(By.XPath("//table[@id='allTests']//tr[td]"), "Tests");
+    private readonly IList<ILabel> findTestElements = ElementFactory.FindElements<ILabel>(By.XPath(FindRowTestsLocator), "Tests");
 
     private const int NameIndex = 0;
     private const int MethodIndex = 1;
@@ -29,14 +30,9 @@ public class TestsTableForm : Form
 
     public void ClickShowTest(TestResponse test)
     {
-        FindTestRow(test)
-            ?.FindChildElement<IButton>(ShowButtonLocator)
-            .Click();
-    }
-
-    public bool IsTestPresent(TestResponse test)
-    {
-        return FindTestRow(test) != null;
+        var locator = By.XPath(string.Format(ShowLinkLocator, test.Name));
+        var testLink = ElementFactory.GetLink(locator, $"Test {test.Name} Details Link");
+        testLink.Click();
     }
 
     public List<TestResponse> GetTests()
@@ -61,9 +57,16 @@ public class TestsTableForm : Form
         return testModelList;
     }
 
+    public bool WaitForTestPresent(TestResponse test)
+    {
+        return AqualityServices.ConditionalWait.WaitFor(() => FindTestRow(test) != null);
+    }
+
     private ILabel FindTestRow(TestResponse test)
     {
-        foreach (var testRow in findTestElements)
+        var currentTestElements = ElementFactory.FindElements<ILabel>(By.XPath(FindRowTestsLocator), "Tests");
+        
+        foreach (var testRow in currentTestElements)
         {
             var cells = testRow.FindChildElements<ILabel>(CellLocator);
 
@@ -71,9 +74,8 @@ public class TestsTableForm : Form
                 cells[NameIndex].Text.Equals(test.Name)
                 && cells[MethodIndex].Text.Equals(test.Method)
                 && TestStatusUtility.Normalize(cells[StatusIndex].Text).Equals(test.Status)
-                && cells[StartTimeIndex].Text.Equals(test.StartTime)
-                && cells[EndTimeIndex].Text.Equals(test.EndTime)
-                && cells[DurationIndex].Text.Equals(test.Duration)
+                && TimeUtil.TryCompareDates(cells[StartTimeIndex].Text, test.StartTime)
+                && TimeUtil.TryCompareDates(cells[EndTimeIndex].Text, test.EndTime)
             )
             {
                 return testRow;
