@@ -9,6 +9,7 @@ public class AddProjectForm : Form
     private readonly ITextBox newProjectNameField = ElementFactory.GetTextBox(By.XPath("//input[@id='projectName']"), "Enter Project Name");
     private readonly IButton saveProjectButton = ElementFactory.GetButton(By.XPath("//button[@class='btn btn-primary']"), "Save Project");
     private readonly ILabel successAlert = ElementFactory.GetLabel(By.XPath("//*[@class='alert alert-success']"), "Project Saved Alert");
+    private readonly ILabel errorAlert = ElementFactory.GetLabel(By.XPath("//*[@class='alert alert-danger']"), "Error Save Project Alert");
 
     public AddProjectForm() : base
     (
@@ -29,5 +30,10 @@ public class AddProjectForm : Form
     public bool WaitForSuccessAlertPresent()
     {
         return successAlert.State.WaitForDisplayed();
+    }
+    
+    public bool WaitForErrorAlertPresent()
+    {
+        return errorAlert.State.WaitForDisplayed();
     }
 }

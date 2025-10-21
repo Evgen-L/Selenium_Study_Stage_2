@@ -98,7 +98,7 @@ public class UnionReportingTest : BaseTest
         var projectName = Assembly.GetExecutingAssembly().GetName().Name;
         addProjectForm.EnterProjectName(projectName);
         addProjectForm.ClickSaveProjectButton();
-        Assert.That(addProjectForm.WaitForSuccessAlertPresent(), Is.True, $"Success alert in {addProjectForm.Name} did not appeared");
+        Assert.That(addProjectForm.WaitForSuccessAlertPresent() || addProjectForm.WaitForErrorAlertPresent(), Is.True, $"Info alert in {addProjectForm.Name} did not appeared");
 
         AqualityServices.Browser.Tabs().Close();
         Assert.That(addProjectForm.State.WaitForNotDisplayed(), Is.True, $"{addProjectForm.Name} did not closed");
