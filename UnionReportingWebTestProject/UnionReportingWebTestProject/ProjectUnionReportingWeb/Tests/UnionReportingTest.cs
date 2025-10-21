@@ -61,11 +61,12 @@ public class UnionReportingTest : BaseTest
         var addProjectForm = new AddProjectForm();
 
         var cookiesData = ConfigManager.Instance.GetConfig().SessionSettings.CookiesData;
-        var testData = TestDataManager<TestData>.GetTestData(ConfigManager.Instance.GetConfig().TestDataPath.FileName);
         var unionReportingApiClient = new UnionReportingApiClient();
+        var variantNumber = TestDataManager.VariantNumber;
+        var projectData = TestDataManager.ProjectData;
 
         Logger.Instance.Info("Step 1: Get generated token from api according to the variant number");
-        var tokenResponse = unionReportingApiClient.GenerateVariantToken(testData.VariantNumber);
+        var tokenResponse = unionReportingApiClient.GenerateVariantToken(variantNumber);
         Assert.That(tokenResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Generated token did not response");
 
         Logger.Instance.Info("Step 2: Check there is a home page, send cookies with page refresh and verify footer variant");
@@ -74,14 +75,14 @@ public class UnionReportingTest : BaseTest
         var cookie = new Cookie(cookiesData.TokenKey, tokenResponse.Content, cookiesData.Domain, cookiesData.DomainPath, null);
         AqualityServices.Browser.Driver.Manage().Cookies.AddCookie(cookie);
         AqualityServices.Browser.Refresh();
-        Assert.That(homeForm.GetPortalVersion(), Is.EqualTo(testData.VariantNumber), "The portal version did not match");
+        Assert.That(homeForm.GetPortalVersion(), Is.EqualTo(variantNumber), "The portal version did not match");
 
-        Logger.Instance.Info($"Step 3: Open project \"{testData.ProjectData.Name}\", check tests sorted in descending order of date and correspond to the database tests");
-        homeForm.ClickProject(testData.ProjectData.Name);
+        Logger.Instance.Info($"Step 3: Open project \"{projectData.Name}\", check tests sorted in descending order of date and correspond to the database tests");
+        homeForm.ClickProject(projectData.Name);
         Assert.That(projectDetailsForm.State.WaitForDisplayed(), Is.True, $"{projectDetailsForm.Name} did not load");
 
-        var testsResponse = unionReportingApiClient.GetProjectTests(testData.ProjectData.Id);
-        Assert.That(testsResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), $"Get tests from project: {projectDetailsForm.Name} with id: {testData.ProjectData.Id} did not response");
+        var testsResponse = unionReportingApiClient.GetProjectTests(projectData.Id);
+        Assert.That(testsResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), $"Get tests from project: {projectDetailsForm.Name} with id: {projectData.Id} did not response");
 
         var projectTests = projectDetailsForm.TestsTableForm.GetTests();
        Assert.That(projectTests, Is.Ordered.Descending.By(nameof(TestResponse.StartTime)), "Tests are not sorted by date descending");
@@ -125,7 +126,7 @@ public class UnionReportingTest : BaseTest
         var projectDetailsForm = new ProjectDetailsForm();
         var testDetailsForm = new TestDetailsForm();
         var unionReportingApiClient = new UnionReportingApiClient();
-        var testData = TestDataManager<TestData>.GetTestData(ConfigManager.Instance.GetConfig().TestDataPath.FileName);
+        var imageContentType = TestDataManager.ImageContentType;
 
         Logger.Instance.Info($"Step 5: Go to created project '{createdProjectName}' and add test via API");
         Assert.That(homeForm.State.WaitForDisplayed(), Is.True, $"{homeForm.Name} did not load");
@@ -173,7 +174,7 @@ public class UnionReportingTest : BaseTest
         {
             TestId = testId,
             Content = currentPageScreenshot,
-            ContentType = testData.ImageContentType
+            ContentType = imageContentType
         };
         var attachmentResponse = unionReportingApiClient.AddTestAttachment(attachmentRequest);
         Assert.That(attachmentResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Failed to add screenshot via API");
