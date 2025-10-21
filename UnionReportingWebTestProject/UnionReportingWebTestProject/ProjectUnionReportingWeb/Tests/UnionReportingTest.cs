@@ -85,11 +85,7 @@ public class UnionReportingTest : BaseTest
         Assert.That(testsResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), $"Get tests from project: {projectDetailsForm.Name} with id: {testData.ProjectData.Id} did not response");
 
         var projectTests = projectDetailsForm.TestsTableForm.GetTests();
-        Assert.That(projectTests, Is.Ordered.Descending.Using<TestResponse>(
-            (x, y) =>
-                DateTime.ParseExact(x.StartTime, testData.TestRecordData.TimeRecordFormat, CultureInfo.InvariantCulture)
-                    .CompareTo(DateTime.ParseExact(y.StartTime, testData.TestRecordData.TimeRecordFormat, CultureInfo.InvariantCulture))
-                ), "Tests are not sorted by date descending");
+       Assert.That(projectTests, Is.Ordered.Descending.By(nameof(TestResponse.StartTime)), "Tests are not sorted by date descending"); 
 
         foreach (var testResponse in projectTests)
         {
