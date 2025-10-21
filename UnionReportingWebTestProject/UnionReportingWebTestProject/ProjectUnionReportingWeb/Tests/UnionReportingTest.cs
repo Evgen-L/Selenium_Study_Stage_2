@@ -53,8 +53,7 @@ public class UnionReportingTest : BaseTest
         base.SetUp();
     }
 
-    [Test]
-    [Order(1)]
+    [Test, Order(1)]
     public void ProjectCreatesCorrectly()
     {
         var homeForm = new HomeForm();
@@ -125,8 +124,7 @@ public class UnionReportingTest : BaseTest
         createdProjectName = projectName;
     }
     
-    [Test]
-    [Order(2)]
+    [Test, Order(2)]
     public void TestCreatesCorrectly()
     { 
         Assert.Multiple(() =>
