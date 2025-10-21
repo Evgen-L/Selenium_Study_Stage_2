@@ -8,7 +8,6 @@ using UnionReportingWebTestProject.Core.Tests;
 using UnionReportingWebTestProject.Core.Utils;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Data;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Models;
-using UnionReportingWebTestProject.ProjectUnionReportingWeb.Models.TestData;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Repositories;
 using Cookie = OpenQA.Selenium.Cookie;
