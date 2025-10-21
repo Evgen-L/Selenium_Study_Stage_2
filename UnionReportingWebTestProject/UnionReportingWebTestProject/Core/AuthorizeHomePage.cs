@@ -1,6 +1,6 @@
-namespace UnionReportingWebTestProject.Core.Utils;
+namespace UnionReportingWebTestProject.Core;
 
-public static class AuthorizeHomeLinkUtility
+public static class AuthorizeHomePage
 {
     public static string ConstructLink()
     {

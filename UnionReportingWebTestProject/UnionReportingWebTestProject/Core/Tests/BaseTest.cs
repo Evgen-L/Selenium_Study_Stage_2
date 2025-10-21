@@ -11,7 +11,7 @@ public class BaseTest
     {
         Logger.Instance.Info($"[START TEST] {TestContext.CurrentContext.Test.Name}");
         AqualityServices.Browser.Maximize();
-        AqualityServices.Browser.GoTo(AuthorizeHomeLinkUtility.ConstructLink());
+        AqualityServices.Browser.GoTo(AuthorizeHomePage.ConstructLink());
     }
 
     [TearDown]
