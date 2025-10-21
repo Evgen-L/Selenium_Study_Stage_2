@@ -84,22 +84,9 @@ public class UnionReportingTest : BaseTest
         Assert.That(testsResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), $"Get tests from project: {projectDetailsForm.Name} with id: {testData.ProjectData.Id} did not response");
 
         var projectTests = projectDetailsForm.TestsTableForm.GetTests();
-       Assert.That(projectTests, Is.Ordered.Descending.By(nameof(TestResponse.StartTime)), "Tests are not sorted by date descending"); 
-
-        foreach (var testResponse in projectTests)
-        {
-            var testMatch = projectTests.Find(test =>
-                test.Name.Equals(testResponse.Name)
-                && test.Method.Equals(testResponse.Method)
-                && test.Status.Equals(testResponse.Status)
-                && test.StartTime.Equals(testResponse.StartTime)
-                && test.EndTime.Equals(testResponse.EndTime)
-                && test.Duration.Equals(testResponse.Duration)
-            );
-            
-            Assert.That(testMatch, Is.Not.Null, $"Test {testResponse.Name} {testResponse.StartTime} did not exist in database");
-        }
-
+       Assert.That(projectTests, Is.Ordered.Descending.By(nameof(TestResponse.StartTime)), "Tests are not sorted by date descending");
+       Assert.That(projectTests, Is.SubsetOf(testsResponse.Data), "Not all UI tests exist in database");
+       
         Logger.Instance.Info("Step 4: Go back on the projects page and add new project");
         AqualityServices.Browser.GoBack();
         Assert.That(homeForm.State.WaitForDisplayed(), Is.True, $"{homeForm.Name} did not load");
