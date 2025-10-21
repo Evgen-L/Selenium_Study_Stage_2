@@ -11,8 +11,5 @@
       "Domain": "localhost",
       "DomainPath": "/"
     }
-  },
-  "TestDataPath": {
-    "fileName": "testdata.json"
   }
 }

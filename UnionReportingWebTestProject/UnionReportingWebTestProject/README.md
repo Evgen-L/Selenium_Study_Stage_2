@@ -112,9 +112,6 @@ git clone https://github.com/tquality-education/e.liakishev.git
       "Domain": "localhost",
       "DomainPath": "/"
     }
-  },
-  "TestDataPath": {
-    "fileName": "testdata.json"
   }
 }
 
