@@ -3,6 +3,6 @@
     "name": "Nexage",
     "id": 1
   },
-  "imageContentType": "image/png",
+  "ImageContentType": "image/png",
   "VariantNumber": 2
 }
