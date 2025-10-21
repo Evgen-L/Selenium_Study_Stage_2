@@ -6,6 +6,7 @@ using NLog.Targets;
 using UnionReportingWebTestProject.Core;
 using UnionReportingWebTestProject.Core.Tests;
 using UnionReportingWebTestProject.Core.Utils;
+using UnionReportingWebTestProject.ProjectUnionReportingWeb.Data;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Models;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Models.TestData;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
@@ -31,7 +32,6 @@ public class UnionReportingTest : BaseTest
     [SetUp]
     public override void SetUp()
     {
-        var testRecordData = TestDataManager<TestData>.GetTestData(ConfigManager.Instance.GetConfig().TestDataPath.FileName).TestRecordData; 
         if (memoryTarget is null)
         {
             memoryTarget = new MemoryTarget();
@@ -44,10 +44,10 @@ public class UnionReportingTest : BaseTest
 
         if (sid is null)
         {
-            sid = TimeUtil.GetCurrentTime(testRecordData.SidRecordFormat);
+            sid = TimeUtil.GetCurrentTime(RecordFormatConsts.SidRecordFormat);
         }
         
-        previousTestStartTime = TimeUtil.GetCurrentTime(testRecordData.ApiTimeRecordFormat);
+        previousTestStartTime = TimeUtil.GetCurrentTime(RecordFormatConsts.ApiTimeRecordFormat);
         
         Logger.Instance.AddTarget(memoryTarget);
         base.SetUp();
@@ -186,14 +186,14 @@ public class UnionReportingTest : BaseTest
         {
             TestId = testId,
             Content = currentPageScreenshot,
-            ContentType = testData.TestRecordData.ImageContentType
+            ContentType = testData.ImageContentType
         };
         var attachmentResponse = unionReportingApiClient.AddTestAttachment(attachmentRequest);
         Assert.That(attachmentResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK), "Failed to add screenshot via API");
 
         var expectedRowTest = new TestResponse
         {
-            Duration = TimeUtil.CalculateDuration(createTestRequest.StartTime, testUpdateRequest.EndTime, testData.TestRecordData.ApiTimeRecordFormat, testData.TestRecordData.DurationFormat), 
+            Duration = TimeUtil.CalculateDuration(createTestRequest.StartTime, testUpdateRequest.EndTime, RecordFormatConsts.ApiTimeRecordFormat, RecordFormatConsts.DurationFormat), 
             Method = createTestRequest.MethodName,
             Name = createTestRequest.TestName,
             StartTime = createTestRequest.StartTime,
@@ -214,7 +214,7 @@ public class UnionReportingTest : BaseTest
             Status = previousTestStatus,
             StartTime = previousTestStartTime,
             EndTime = previousTestEndTime,
-            Duration = TimeUtil.CalculateDuration(previousTestStartTime, previousTestEndTime, testData.TestRecordData.ApiTimeRecordFormat, testData.TestRecordData.DurationFormat),
+            Duration = TimeUtil.CalculateDuration(previousTestStartTime, previousTestEndTime, RecordFormatConsts.ApiTimeRecordFormat, RecordFormatConsts.DurationFormat),
             Environment = environment,
             Logs = previousTestLogContent,
             Screenshot = currentPageScreenshot
@@ -226,7 +226,6 @@ public class UnionReportingTest : BaseTest
     [TearDown]
     public override void TearDown()
     {
-        var testRecordData = TestDataManager<TestData>.GetTestData(ConfigManager.Instance.GetConfig().TestDataPath.FileName).TestRecordData;
         var result = TestContext.CurrentContext.Result.Outcome.Status.ToString();
 
         Logger.Instance.Info($"[END TEST] {TestContext.CurrentContext.Test.MethodName} with result: {result}{Environment.NewLine}");
@@ -235,7 +234,7 @@ public class UnionReportingTest : BaseTest
         previousTestMethodName = TestContext.CurrentContext.Test.MethodName;
         previousTestStatus = result;
         environment = Environment.MachineName;
-        previousTestEndTime = TimeUtil.GetCurrentTime(testRecordData.ApiTimeRecordFormat);
+        previousTestEndTime = TimeUtil.GetCurrentTime(RecordFormatConsts.ApiTimeRecordFormat);
         previousTestLogContent = string.Join(Environment.NewLine, memoryTarget.Logs);
         
         Logger.Instance.RemoveTarget(memoryTarget);

@@ -3,12 +3,6 @@
     "name": "Nexage",
     "id": 1
   },
-  "TestRecordData": {
-    "timeRecordFormat": "yyyy-MM-dd HH:mm:ss.fff",
-    "apiTimeRecordFormat": "yyyy/MM/dd HH:mm:ss",
-    "durationFormat": "hh\\:mm\\:ss\\.fff",
-    "sidRecordFormat": "yyyyMMddHHmmss",
-    "imageContentType": "image/png"
-  },
+  "imageContentType": "image/png",
   "VariantNumber": 2
 }
