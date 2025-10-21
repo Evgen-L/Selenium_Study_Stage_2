@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Net;
 using System.Reflection;
 using Aquality.Selenium.Browsers;
@@ -11,6 +10,7 @@ using UnionReportingWebTestProject.ProjectUnionReportingWeb.Models;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Models.TestData;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
 using UnionReportingWebTestProject.ProjectUnionReportingWeb.Repositories;
+using Cookie = OpenQA.Selenium.Cookie;
 
 namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Tests;
 
@@ -71,8 +71,8 @@ public class UnionReportingTest : BaseTest
 
         Logger.Instance.Info("Step 2: Check there is a home page, send cookies with page refresh and verify footer variant");
         Assert.That(homeForm.State.WaitForDisplayed(), Is.True, $"{homeForm.Name} did not load");
-
-        var cookie = CookiesUtility.GetCookie(cookiesData.TokenKey, tokenResponse.Content, cookiesData.Domain, cookiesData.DomainPath, null);
+        
+        var cookie = new Cookie(cookiesData.TokenKey, tokenResponse.Content, cookiesData.Domain, cookiesData.DomainPath, null);
         AqualityServices.Browser.Driver.Manage().Cookies.AddCookie(cookie);
         AqualityServices.Browser.Refresh();
         Assert.That(homeForm.GetPortalVersion(), Is.EqualTo(testData.VariantNumber), "The portal version did not match");
