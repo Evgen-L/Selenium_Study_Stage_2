@@ -2,6 +2,10 @@
   "SessionSettings": {
     "HomeUrl": "http://{0}:{1}@localhost:8080/web",
     "RequestUrl": "http://localhost:8080/api/",
+    "AccessData": {
+      "login": "<type_your_login>",
+      "password": "<type_your_password>"
+    },
     "CookiesData": {
       "TokenKey": "token",
       "Domain": "localhost",

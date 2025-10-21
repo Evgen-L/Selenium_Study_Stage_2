@@ -94,27 +94,28 @@ git clone https://github.com/tquality-education/e.liakishev.git
 ## Перед запуском тестов в папке Resources
 Настройте config.json, setting.json, testdata.json
 
-### testdata.json
+### config.json
 
-Для работы с Union Reporting Web необходимо задать конфигурации "login" и "password"(CredentionalsData).
-Пример testdata.json:
+Для работы с Union Reporting Web необходимо задать конфигурации "login" и "password"(AccessData).
+
+Пример config.json:
 {
-  "CredentionalsData": {
-    "login": "evgeniy", <- Ваше значение
-    "password": "VerySecretPassword" <- Ваше значение
+  "SessionSettings": {
+    "HomeUrl": "http://{0}:{1}@localhost:8080/web",
+    "RequestUrl": "http://localhost:8080/api/",
+    "AccessData": {
+      "login": "evgeniy", <- Ваше значение
+      "password": "VerySecretPassword" <- Ваше значение
+    },
+    "CookiesData": {
+      "TokenKey": "token",
+      "Domain": "localhost",
+      "DomainPath": "/"
+    }
   },
-  "ProjectData": {
-    "name": "Nexage",
-    "id": 1
-  },
-  "TestRecordData": {
-    "timeRecordFormat": "yyyy-MM-dd HH:mm:ss.fff",
-    "apiTimeRecordFormat": "yyyy/MM/dd HH:mm:ss",
-    "durationFormat": "hh\\:mm\\:ss\\.fff",
-    "sidRecordFormat": "yyyyMMddHHmmss",
-    "imageContentType": "image/png"
-  },
-  "VariantNumber": 2
+  "TestDataPath": {
+    "fileName": "testdata.json"
+  }
 }
 
 ## Запустите тесты:

@@ -1,8 +1,4 @@
 {
-  "CredentionalsData": {
-    "login": "<type_your_login>",
-    "password": "<type_your_login>"
-  },
   "ProjectData": {
     "name": "Nexage",
     "id": 1
