@@ -10,10 +10,8 @@ namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
 public class TestsTableForm : Form
 {
     private readonly By CellLocator = By.XPath("/td");
-    private const string ShowLinkLocator = "//a[text()='{0}']";
-    private const string FindRowTestsLocator = "//table[@id='allTests']//tr[td]";
-
-    private readonly IList<ILabel> findTestElements = ElementFactory.FindElements<ILabel>(By.XPath(FindRowTestsLocator), "Tests");
+    private ILink ShowDetailsLink(string name) => ElementFactory.GetLink(By.XPath($"//a[text()='{name}']"), $"Test {name} Details Link");
+    private IList<ILabel> testElements => ElementFactory.FindElements<ILabel>(By.XPath("//table[@id='allTests']//tr[td]"), "Tests");
 
     private const int NameIndex = 0;
     private const int MethodIndex = 1;
@@ -30,16 +28,14 @@ public class TestsTableForm : Form
 
     public void ClickShowTest(TestResponse test)
     {
-        var locator = By.XPath(string.Format(ShowLinkLocator, test.Name));
-        var testLink = ElementFactory.GetLink(locator, $"Test {test.Name} Details Link");
-        testLink.Click();
+        ShowDetailsLink(test.Name).Click();
     }
 
     public List<TestResponse> GetTests()
     {
         var testModelList = new List<TestResponse>();
 
-        foreach (var testRow in findTestElements)
+        foreach (var testRow in testElements)
         {
             var cells = testRow.FindChildElements<ILabel>(CellLocator);
             testModelList.Add(new TestResponse
@@ -64,9 +60,7 @@ public class TestsTableForm : Form
 
     private ILabel FindTestRow(TestResponse test)
     {
-        var currentTestElements = ElementFactory.FindElements<ILabel>(By.XPath(FindRowTestsLocator), "Tests");
-        
-        foreach (var testRow in currentTestElements)
+        foreach (var testRow in testElements)
         {
             var cells = testRow.FindChildElements<ILabel>(CellLocator);
 

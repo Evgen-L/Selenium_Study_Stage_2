@@ -5,13 +5,11 @@ namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
 
 public class ProjectDetailsForm : Form
 {
-    private const string AddTestButtonLocator = "//button[@data-target='#addTest']";
-
     public TestsTableForm TestsTableForm => new();
 
     public ProjectDetailsForm() : base
     (
-        locator: By.XPath(AddTestButtonLocator),
+        locator: By.XPath("//button[@data-target='#addTest']"),
         name: "Project Profile Form"
     ) { }
 }

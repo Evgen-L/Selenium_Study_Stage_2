@@ -9,9 +9,8 @@ public class TestDetailsForm : Form
 {
     private readonly ILabel screenshotImage = ElementFactory.GetLabel(By.XPath("//img[@class='thumbnail']"), "Screenshot");
     private readonly ILabel logsLabel = ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'panel-heading') and text()='Logs']/following-sibling::table//tr/td"), "Logs");
-    
-    private const string TestAttributeLocator = "//*[@class='list-group-item-heading' and text()='{0}']/following-sibling::*[@class='list-group-item-text']";
-    private const string TimeItemsLocator = "//*[@class='list-group-item-heading' and text()='Time info']/following-sibling::*[@class='list-group-item-text']";
+    private IList<ILabel> timeLabels() => ElementFactory.FindElements<ILabel>(By.XPath("//*[@class='list-group-item-heading' and text()='Time info']/following-sibling::*[@class='list-group-item-text']"), "Time Info Items");
+    private ILabel TestAttributeLabel(string name) => ElementFactory.GetLabel(By.XPath($"//*[@class='list-group-item-heading' and text()='{name}']/following-sibling::*[@class='list-group-item-text']"), name);
 
     private const string ProjectNameAttribute = "Project name";
     private const string TestNameAttribute = "Test name";
@@ -71,15 +70,12 @@ public class TestDetailsForm : Form
 
     private string GetAttributeValue(string attributeName)
     {
-        var locator = string.Format(TestAttributeLocator, attributeName);
-        return ElementFactory.GetLabel(By.XPath(locator), attributeName).Text.Trim();
+        return TestAttributeLabel(attributeName).Text.Trim();
     }
 
     private string GetTimeInfo(string timePrefix)
     {
-        var timeElements = ElementFactory.FindElements<ILabel>(By.XPath(TimeItemsLocator), "Time Info Items");
-    
-        foreach (var timeElement in timeElements)
+        foreach (var timeElement in timeLabels())
         {
             var line = timeElement.Text;
             if (line.Contains(timePrefix))

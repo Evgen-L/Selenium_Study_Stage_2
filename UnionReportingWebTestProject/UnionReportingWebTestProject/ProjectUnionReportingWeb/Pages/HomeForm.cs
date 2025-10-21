@@ -10,7 +10,7 @@ namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
 public class HomeForm : Form
 {
     private const string AddProjectButtonLocator = "//*[normalize-space(text())='+Add']";
-    private const string ProjectLocator = "//*[@class='list-group-item' and text() = '{0}']";
+    private ILink projectLink(string projectName) => ElementFactory.GetLink(By.XPath($"//*[@class='list-group-item' and text() = '{projectName}']"), projectName);
     private readonly IButton addProjectButton = ElementFactory.GetButton(By.XPath(AddProjectButtonLocator), "Add Project");
     private readonly ILabel footerLabel = ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'footer-text')]"), "Footer");
 
@@ -65,7 +65,6 @@ public class HomeForm : Form
 
     private ILink GetProjectLink(string projectName)
     {
-        var projectLocator = string.Format(ProjectLocator, projectName);
-        return ElementFactory.GetLink(By.XPath(projectLocator), projectName);
+        return projectLink(projectName);
     }
 }
