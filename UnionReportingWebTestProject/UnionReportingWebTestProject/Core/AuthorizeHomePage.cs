@@ -6,7 +6,7 @@ public static class AuthorizeHomePage
 {
     public static string ConstructLink()
     {
-        var accessData = ConfigManager.Instance.GetConfig().SessionSettings.AccessData;
-        return string.Format(ConfigManager.Instance.GetConfig().SessionSettings.HomeUrl, accessData.Login, accessData.Password);
+        var accessData = ConfigManager.Config.SessionSettings.AccessData;
+        return string.Format(ConfigManager.Config.SessionSettings.HomeUrl, accessData.Login, accessData.Password);
     }
 }

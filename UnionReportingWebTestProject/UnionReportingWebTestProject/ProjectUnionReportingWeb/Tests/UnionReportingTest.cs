@@ -59,7 +59,7 @@ public class UnionReportingTest : BaseTest
         var projectDetailsForm = new ProjectDetailsForm();
         var addProjectForm = new AddProjectForm();
 
-        var cookiesData = ConfigManager.Instance.GetConfig().SessionSettings.CookiesData;
+        var cookiesData = ConfigManager.Config.SessionSettings.CookiesData;
         var unionReportingApiClient = new UnionReportingApiClient();
         var variantNumber = TestDataManager.VariantNumber;
         var projectData = TestDataManager.ProjectData;
