@@ -7,9 +7,9 @@ namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
 
 public class TestDetailsForm : Form
 {
-    private readonly ILabel screenshotImage = ElementFactory.GetLabel(By.XPath("//img[@class='thumbnail']"), "Screenshot");
-    private readonly ILabel logsLabel = ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'panel-heading') and text()='Logs']/following-sibling::table//tr/td"), "Logs");
-    private IList<ILabel> timeLabels() => ElementFactory.FindElements<ILabel>(By.XPath("//*[@class='list-group-item-heading' and text()='Time info']/following-sibling::*[@class='list-group-item-text']"), "Time Info Items");
+    private ILabel ScreenshotImage => ElementFactory.GetLabel(By.XPath("//img[@class='thumbnail']"), "Screenshot");
+    private ILabel LogsLabel => ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'panel-heading') and text()='Logs']/following-sibling::table//tr/td"), "Logs");
+    private IList<ILabel> TimeLabels() => ElementFactory.FindElements<ILabel>(By.XPath("//*[@class='list-group-item-heading' and text()='Time info']/following-sibling::*[@class='list-group-item-text']"), "Time Info Items");
     private ILabel TestAttributeLabel(string name) => ElementFactory.GetLabel(By.XPath($"//*[@class='list-group-item-heading' and text()='{name}']/following-sibling::*[@class='list-group-item-text']"), name);
 
     private const string ProjectNameAttribute = "Project name";
@@ -52,7 +52,7 @@ public class TestDetailsForm : Form
 
     private byte[] GetScreenshotBytes()
     {
-        var srcAttribute = screenshotImage.GetAttribute(SrcAttribute);
+        var srcAttribute = ScreenshotImage.GetAttribute(SrcAttribute);
 
         if (srcAttribute.StartsWith(DataImagePrefix))
         {
@@ -65,7 +65,7 @@ public class TestDetailsForm : Form
 
     private string GetLogsText()
     {
-        return logsLabel.Text;
+        return LogsLabel.Text;
     }
 
     private string GetAttributeValue(string attributeName)
@@ -75,7 +75,7 @@ public class TestDetailsForm : Form
 
     private string GetTimeInfo(string timePrefix)
     {
-        foreach (var timeElement in timeLabels())
+        foreach (var timeElement in TimeLabels())
         {
             var line = timeElement.Text;
             if (line.Contains(timePrefix))

@@ -11,7 +11,7 @@ public class TestsTableForm : Form
 {
     private readonly By CellLocator = By.XPath("/td");
     private ILink ShowDetailsLink(string name) => ElementFactory.GetLink(By.XPath($"//a[text()='{name}']"), $"Test {name} Details Link");
-    private IList<ILabel> testElements => ElementFactory.FindElements<ILabel>(By.XPath("//table[@id='allTests']//tr[td]"), "Tests");
+    private IList<ILabel> TestLabels => ElementFactory.FindElements<ILabel>(By.XPath("//table[@id='allTests']//tr[td]"), "Tests");
 
     private const int NameIndex = 0;
     private const int MethodIndex = 1;
@@ -35,7 +35,7 @@ public class TestsTableForm : Form
     {
         var testModelList = new List<TestResponse>();
 
-        foreach (var testRow in testElements)
+        foreach (var testRow in TestLabels)
         {
             var cells = testRow.FindChildElements<ILabel>(CellLocator);
             testModelList.Add(new TestResponse
@@ -60,7 +60,7 @@ public class TestsTableForm : Form
 
     private ILabel FindTestRow(TestResponse test)
     {
-        foreach (var testRow in testElements)
+        foreach (var testRow in TestLabels)
         {
             var cells = testRow.FindChildElements<ILabel>(CellLocator);
 

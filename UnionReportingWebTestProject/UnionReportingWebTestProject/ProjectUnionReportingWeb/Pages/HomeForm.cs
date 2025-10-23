@@ -10,9 +10,9 @@ namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Pages;
 public class HomeForm : Form
 {
     private const string AddProjectButtonLocator = "//*[normalize-space(text())='+Add']";
-    private ILink projectLink(string projectName) => ElementFactory.GetLink(By.XPath($"//*[@class='list-group-item' and text() = '{projectName}']"), projectName);
-    private readonly IButton addProjectButton = ElementFactory.GetButton(By.XPath(AddProjectButtonLocator), "Add Project");
-    private readonly ILabel footerLabel = ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'footer-text')]"), "Footer");
+    private ILink ProjectLink(string projectName) => ElementFactory.GetLink(By.XPath($"//*[@class='list-group-item' and text() = '{projectName}']"), projectName);
+    private IButton AddProjectButton => ElementFactory.GetButton(By.XPath(AddProjectButtonLocator), "Add Project");
+    private ILabel FooterLabel => ElementFactory.GetLabel(By.XPath("//*[contains(@class, 'footer-text')]"), "Footer");
 
     private const string FooterTextPattern = @"(\D*)(\d*)";
     private const int VersionNumberIndex = 2;
@@ -25,13 +25,13 @@ public class HomeForm : Form
 
     public void ClickAddButton()
     {
-        addProjectButton.Click();
+        AddProjectButton.Click();
     }
 
     public int GetPortalVersion()
     {
         Logger.Instance.Debug($"[{GetType().Name}]");
-        var match = Regex.Match(footerLabel.GetText(), FooterTextPattern);
+        var match = Regex.Match(FooterLabel.GetText(), FooterTextPattern);
 
         if (!match.Success)
         {
@@ -65,6 +65,6 @@ public class HomeForm : Form
 
     private ILink GetProjectLink(string projectName)
     {
-        return projectLink(projectName);
+        return ProjectLink(projectName);
     }
 }
