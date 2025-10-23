@@ -1,4 +1,4 @@
-namespace UnionReportingWebTestProject.Core.Models;
+namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Configs.Models;
 
 public class CookiesData
 {

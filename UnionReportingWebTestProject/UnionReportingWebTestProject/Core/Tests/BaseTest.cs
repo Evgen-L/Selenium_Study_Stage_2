@@ -1,6 +1,5 @@
 using Aquality.Selenium.Browsers;
 using Aquality.Selenium.Core.Logging;
-using UnionReportingWebTestProject.Core.Utils;
 
 namespace UnionReportingWebTestProject.Core.Tests;
 

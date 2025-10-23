@@ -1,7 +1,8 @@
-using UnionReportingWebTestProject.Core.Models;
+using UnionReportingWebTestProject.Core;
 using UnionReportingWebTestProject.Core.Utils;
+using UnionReportingWebTestProject.ProjectUnionReportingWeb.Configs.Models;
 
-namespace UnionReportingWebTestProject.Core;
+namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Configs;
 
 public class ConfigManager : Singleton<ConfigManager>
 {

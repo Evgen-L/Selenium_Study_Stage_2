@@ -1,5 +1,6 @@
 using Aquality.Selenium.Core.Logging;
 using RestSharp;
+using UnionReportingWebTestProject.ProjectUnionReportingWeb.Configs;
 
 namespace UnionReportingWebTestProject.Core.Repositories;
 

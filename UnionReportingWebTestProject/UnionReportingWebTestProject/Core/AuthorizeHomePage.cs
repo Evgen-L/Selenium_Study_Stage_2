@@ -1,3 +1,5 @@
+using UnionReportingWebTestProject.ProjectUnionReportingWeb.Configs;
+
 namespace UnionReportingWebTestProject.Core;
 
 public static class AuthorizeHomePage
