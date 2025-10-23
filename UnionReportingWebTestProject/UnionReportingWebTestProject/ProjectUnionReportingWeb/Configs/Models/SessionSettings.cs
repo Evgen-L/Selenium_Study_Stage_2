@@ -1,5 +1,3 @@
-using UnionReportingWebTestProject.ProjectUnionReportingWeb.Models.TestData;
-
 namespace UnionReportingWebTestProject.ProjectUnionReportingWeb.Configs.Models;
 
 public class SessionSettings
