@@ -4,9 +4,8 @@ namespace UnionReportingWebTestProject.Core;
 
 public static class AuthorizeHomePage
 {
-    public static string ConstructLink()
+    public static string ConstructLink(string login, string password)
     {
-        var accessData = ConfigManager.Config.SessionSettings.AccessData;
-        return string.Format(ConfigManager.Config.SessionSettings.HomeUrl, accessData.Login, accessData.Password);
+        return string.Format(ConfigManager.Config.SessionSettings.HomeUrl, login, password);
     }
 }
