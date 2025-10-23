@@ -43,10 +43,10 @@ public class UnionReportingTest : BaseTest
 
         if (sid is null)
         {
-            sid = TimeUtil.GetCurrentTime(RecordFormatConsts.SidRecordFormat);
+            sid = TimeUtil.GetCurrentTime(TimeFormats.SidRecordFormat);
         }
         
-        previousTestStartTime = TimeUtil.GetCurrentTime(RecordFormatConsts.ApiTimeRecordFormat);
+        previousTestStartTime = TimeUtil.GetCurrentTime(TimeFormats.ApiTimeRecordFormat);
         
         Logger.Instance.AddTarget(memoryTarget);
         base.SetUp();
@@ -180,7 +180,7 @@ public class UnionReportingTest : BaseTest
 
         var expectedRowTest = new TestResponse
         {
-            Duration = TimeUtil.CalculateDuration(createTestRequest.StartTime, testUpdateRequest.EndTime, RecordFormatConsts.ApiTimeRecordFormat, RecordFormatConsts.DurationFormat), 
+            Duration = TimeUtil.CalculateDuration(createTestRequest.StartTime, testUpdateRequest.EndTime, TimeFormats.ApiTimeRecordFormat, TimeFormats.DurationFormat), 
             Method = createTestRequest.MethodName,
             Name = createTestRequest.TestName,
             StartTime = createTestRequest.StartTime,
@@ -201,7 +201,7 @@ public class UnionReportingTest : BaseTest
             Status = previousTestStatus,
             StartTime = previousTestStartTime,
             EndTime = previousTestEndTime,
-            Duration = TimeUtil.CalculateDuration(previousTestStartTime, previousTestEndTime, RecordFormatConsts.ApiTimeRecordFormat, RecordFormatConsts.DurationFormat),
+            Duration = TimeUtil.CalculateDuration(previousTestStartTime, previousTestEndTime, TimeFormats.ApiTimeRecordFormat, TimeFormats.DurationFormat),
             Environment = environment,
             Logs = previousTestLogContent,
             Screenshot = currentPageScreenshot
@@ -221,7 +221,7 @@ public class UnionReportingTest : BaseTest
         previousTestMethodName = TestContext.CurrentContext.Test.MethodName;
         previousTestStatus = result;
         environment = Environment.MachineName;
-        previousTestEndTime = TimeUtil.GetCurrentTime(RecordFormatConsts.ApiTimeRecordFormat);
+        previousTestEndTime = TimeUtil.GetCurrentTime(TimeFormats.ApiTimeRecordFormat);
         previousTestLogContent = string.Join(Environment.NewLine, memoryTarget.Logs);
         
         Logger.Instance.RemoveTarget(memoryTarget);
